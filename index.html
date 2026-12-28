@@ -4,20 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>رسائل إلى 2027 | البيت 3D</title>
+  <link href="https://googleapis.com" rel="stylesheet">
   <script>
     const addScript = (u) => document.write('<scr'+'ipt src="https://' + u + '"><\/scr'+'ipt>');
     addScript('cdn.jsdelivr.net/npm/@supabase/supabase-js@2');
     addScript('cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js');
     addScript('cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js');
   </script>
-  
-  
-  
-  
   <style>
     * { box-sizing: border-box; font-family: 'Tajawal', sans-serif; }
     body { margin: 0; background: #f6f3eb; color: #4a4238; display: flex; flex-direction: column; align-items: center; min-height: 100vh; padding: 16px; }
-    .container { width: 100%; max-width: 440px; text-align: center; }
+    .container { width: 100%; max-width: 450px; text-align: center; }
     h1 { margin: 4px 0; font-size: 25px; }
     .sub { margin: 0 0 12px; font-size: 13.5px; color: #6e6356; line-height: 1.5; }
     .canvas-box { position: relative; width: 100%; height: 340px; margin: 0 auto 16px; border-radius: 20px; overflow: hidden; background: linear-gradient(180deg, #e8efe6 0%, #f3ede0 100%); box-shadow: 0 10px 25px rgba(74,66,56,0.1); border: 1px solid #e2dacb; touch-action: none; }
@@ -35,11 +32,25 @@
     .btn { width: 100%; padding: 13px; border: none; border-radius: 12px; background: #7c8b76; color: #fff; font-size: 15px; font-weight: 700; cursor: pointer; margin-top: 8px; }
     .btn-accent { background: #d4a387; }
     .btn-outline { background: transparent; border: 1.5px solid #7c8b76; color: #7c8b76; }
-    .icons { display: flex; justify-content: center; gap: 8px; margin: 10px 0; }
-    .ico { font-size: 22px; padding: 8px 11px; border: 2px solid #e2dacb; border-radius: 12px; cursor: pointer; background: #fff; }
-    .ico.active { border-color: #7c8b76; background: #eef2ec; transform: scale(1.08); }
+    
+    /* أزرار الفئات والتخصيص */
+    .cats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 10px 0; }
+    .cat-btn { padding: 8px 4px; border: 1.5px solid #e2dacb; border-radius: 12px; background: #fff; cursor: pointer; font-size: 12px; font-weight: 700; color: #4a4238; transition: 0.2s; }
+    .cat-btn span { display: block; font-size: 20px; margin-bottom: 2px; }
+    .cat-btn.active { border-color: #7c8b76; background: #eef2ec; transform: translateY(-2px); }
+    
+    .custom-panel { background: #f9f6ef; border: 1px dashed #d4a387; border-radius: 12px; padding: 12px; margin: 10px 0; text-align: right; }
+    .opt-label { font-size: 12px; font-weight: 700; color: #6e6356; margin: 6px 0 4px; display: block; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+    .chip { padding: 6px 12px; border: 1px solid #d8cfc0; border-radius: 20px; background: #fff; font-size: 12px; cursor: pointer; }
+    .chip.selected { background: #7c8b76; color: #fff; border-color: #7c8b76; font-weight: 700; }
+    .swatches { display: flex; gap: 8px; margin-bottom: 6px; }
+    .swatch { width: 28px; height: 28px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1.5px #ccc; cursor: pointer; }
+    .swatch.selected { box-shadow: 0 0 0 2.5px #4a4238; transform: scale(1.12); }
+
     .msg { background: #fff; border-right: 4px solid #d4a387; padding: 12px; border-radius: 10px; text-align: right; margin-bottom: 10px; border: 1px solid #e2dacb; }
-    .msg-top { display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 5px; color: #7c8b76; }
+    .msg-top { display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 4px; color: #7c8b76; }
+    .msg-meta { font-size: 11.5px; color: #8c7f70; background: #f6f3eb; padding: 4px 8px; border-radius: 6px; margin-bottom: 6px; display: inline-block; }
     .hidden { display: none !important; }
   </style>
 </head>
@@ -69,29 +80,33 @@
         <div class="t-box"><span id="m">0</span><small>دقيقة</small></div>
         <div class="t-box"><span id="s">0</span><small>ثانية</small></div>
       </div>
-      <p id="countTxt" style="margin:5px 0 10px; font-size:14px;">عدد الهدايا والرسائل حول البيت: 0</p>
+      <p id="countTxt" style="margin:5px 0 10px; font-size:14px;">عدد الهدايا والأغراض حول البيت: 0</p>
       <button class="btn btn-outline" onclick="copyLink()">🔗 انسخي رابط بيتكِ لمشاركته</button>
     </div>
 
-    <button class="btn btn-accent" id="toggleBtn" onclick="document.getElementById('formCard').classList.toggle('hidden')">🎁 ضعي هدية ورسالة حول البيت</button>
+    <button class="btn btn-accent" id="toggleBtn" onclick="document.getElementById('formCard').classList.toggle('hidden')">🎁 صمّمي هديتكِ واتركي رسالة</button>
 
     <div id="formCard" class="card hidden" style="margin-top:12px;">
-      <h3 style="margin-top:0;">💌 اتركي رسالة للذكرى</h3>
-      <div class="icons" id="iconList">
-        <div class="ico active" data-v="🎁">🎁</div>
-        <div class="ico" data-v="🌷">🌷</div>
-        <div class="ico" data-v="🕯️">🕯️</div>
-        <div class="ico" data-v="💌">💌</div>
-        <div class="ico" data-v="🧸">🧸</div>
+      <h3 style="margin:0 0 8px;">✨ اختاري هديتكِ للبيت</h3>
+      <div class="cats" id="catButtons">
+        <button type="button" class="cat-btn active" onclick="selectCat('gift', this)"><span>🎁</span>هدية</button>
+        <button type="button" class="cat-btn" onclick="selectCat('flower', this)"><span>🌷</span>وردة</button>
+        <button type="button" class="cat-btn" onclick="selectCat('candle', this)"><span>🕯️</span>شمعة</button>
+        <button type="button" class="cat-btn" onclick="selectCat('bear', this)"><span>🧸</span>دب</button>
+        <button type="button" class="cat-btn" onclick="selectCat('home', this)"><span>🏠</span>أداة بيت</button>
       </div>
+
+      <!-- لوحة التخصيص المتغيرة حسب الاختيار -->
+      <div class="custom-panel" id="customPanel"></div>
+
       <input type="text" id="sName" class="field" placeholder="اسمكِ أو لقبكِ" maxlength="25" />
       <input type="email" id="sEmail" class="field" placeholder="بريدكِ الإلكتروني" />
       <textarea id="sMsg" rows="3" placeholder="اكتبي رسالتكِ التي ستُفتح بعد سنة..."></textarea>
-      <button class="btn" id="sendBtn" onclick="sendMsg()">إرسال وقفل الرسالة 🔒</button>
+      <button class="btn" id="sendBtn" onclick="sendMsg()">وضع الهدية وقفل الرسالة 🔒</button>
     </div>
 
     <div id="msgsCard" class="card hidden" style="margin-top:12px;">
-      <h3>🎉 انفتحت الكبسولة! هذه رسائلكِ:</h3>
+      <h3>🎉 انفتحت الكبسولة! هذه رسائلكِ وهداياكِ:</h3>
       <div id="msgsList"></div>
     </div>
 
@@ -103,6 +118,99 @@
 </div>
 
 <script>
+  // --- 1. إعدادات التخصيص لكل فئة ---
+  const configs = {
+    gift: {
+      title: '🎁 هدية مغلفة',
+      fields: [
+        { key: 'shape', label: 'شكل البوكس:', type: 'chips', opts: ['مربع كلاسيك', 'دائري أنيق', 'مستطيل طويل'] },
+        { key: 'color', label: 'لون البوكس:', type: 'colors', opts: ['#e8a598', '#a3b899', '#f2d0a9', '#b8bedd', '#ffffff'] },
+        { key: 'ribbon', label: 'لون الشريطة:', type: 'colors', opts: ['#d4a373', '#c94c4c', '#5c5346', '#e07a5f', '#ffd166'] }
+      ]
+    },
+    flower: {
+      title: '🌷 باقة ورد',
+      fields: [
+        { key: 'variety', label: 'نوع الورد:', type: 'chips', opts: ['توليب', 'جوري', 'لافندر'] },
+        { key: 'color', label: 'لون الورد:', type: 'colors', opts: ['#f28482', '#e63946', '#9d4edd', '#ffd166', '#fff1e6'] }
+      ]
+    },
+    candle: {
+      title: '🕯️ شمعة معطرة',
+      fields: [
+        { key: 'color', label: 'لون الشمعة:', type: 'colors', opts: ['#fff8e7', '#f4acb7', '#cdb4db', '#b7e4c7', '#e5989b'] },
+        { key: 'scent', label: 'رائحة الشمعة:', type: 'chips', opts: ['فانيليا دافئة', 'عود ومسك', 'لافندر هادئ', 'فراولة وتوت'] }
+      ]
+    },
+    bear: {
+      title: '🧸 دب لطيف',
+      fields: [
+        { key: 'color', label: 'لون الدب:', type: 'colors', opts: ['#9c6644', '#ede0d4', '#f4acb7', '#ddb892', '#ffffff'] },
+        { key: 'ribbon', label: 'لون الفيونكة:', type: 'colors', opts: ['#e63946', '#d4a373', '#7c8b76', '#ffafcc'] }
+      ]
+    },
+    home: {
+      title: '🏠 أداة بيت كتكوتة',
+      fields: [
+        { key: 'item', label: 'اختاري القطعة:', type: 'chips', opts: ['كوب قهوة دافئ ☕', 'أصيص زرع صغير 🪴', 'وسادة مخملية 🛋️', 'فانوس حديقة 🏮'] },
+        { key: 'color', label: 'لون القطعة:', type: 'colors', opts: ['#d4a387', '#7c8b76', '#f2cc8f', '#cdb4db', '#ffffff'] }
+      ]
+    }
+  };
+
+  let currentCat = 'gift';
+  let currentSelection = {};
+
+  function selectCat(cat, btnEl) {
+    currentCat = cat;
+    document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+    if (btnEl) btnEl.classList.add('active');
+    renderCustomPanel();
+  }
+
+  function renderCustomPanel() {
+    const cfg = configs[currentCat];
+    currentSelection = { cat: currentCat, title: cfg.title };
+    const panel = document.getElementById('customPanel');
+    panel.innerHTML = '';
+
+    cfg.fields.forEach(f => {
+      const lbl = document.createElement('span');
+      lbl.className = 'opt-label';
+      lbl.innerText = f.label;
+      panel.appendChild(lbl);
+
+      const wrap = document.createElement('div');
+      wrap.className = f.type === 'chips' ? 'chips' : 'swatches';
+
+      f.opts.forEach((opt, idx) => {
+        const item = document.createElement('div');
+        if (f.type === 'chips') {
+          item.className = 'chip' + (idx === 0 ? ' selected' : '');
+          item.innerText = opt;
+          if (idx === 0) currentSelection[f.key] = opt;
+          item.onclick = () => {
+            wrap.querySelectorAll('.chip').forEach(c => c.classList.remove('selected'));
+            item.classList.add('selected');
+            currentSelection[f.key] = opt;
+          };
+        } else {
+          item.className = 'swatch' + (idx === 0 ? ' selected' : '');
+          item.style.backgroundColor = opt;
+          if (idx === 0) currentSelection[f.key] = opt;
+          item.onclick = () => {
+            wrap.querySelectorAll('.swatch').forEach(s => s.classList.remove('selected'));
+            item.classList.add('selected');
+            currentSelection[f.key] = opt;
+          };
+        }
+        wrap.appendChild(item);
+      });
+      panel.appendChild(wrap);
+    });
+  }
+  renderCustomPanel();
+
   const box = document.getElementById('box3d');
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(45, box.clientWidth / box.clientHeight, 0.1, 100);
@@ -120,7 +228,7 @@
   controls.enableDamping = true; controls.enablePan = false;
   controls.minDistance = 4.5; controls.maxDistance = 10;
   controls.maxPolarAngle = Math.PI / 2.05;
-  controls.autoRotate = true; controls.autoRotateSpeed = 1.2;
+  controls.autoRotate = true; controls.autoRotateSpeed = 1.1;
 
   const house = new THREE.Group();
   scene.add(house);
@@ -150,29 +258,73 @@
     house.add(t, l);
   });
 
-  const gifts = new THREE.Group();
-  house.add(gifts);
-  function drawGifts(n) {
-    while (gifts.children.length) gifts.remove(gifts.children[0]);
-    const cols = [0xd4a387, 0xe07a5f, 0x81b29a, 0xf2cc8f, 0x9b89b3];
-    for (let i = 0; i < Math.min(n, 24); i++) {
-      const a = (i / Math.max(Math.min(n, 24), 6)) * Math.PI * 2, r = 1.65 + (i % 3) * 0.35;
-      const b = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.26, 0.26), new THREE.MeshStandardMaterial({ color: cols[i % cols.length] }));
-      b.position.set(Math.cos(a) * r, 0.13, Math.sin(a) * r); b.rotation.y = a; gifts.add(b);
+  const itemsGroup = new THREE.Group();
+  house.add(itemsGroup);
+
+  function build3DItem(metaStr) {
+    let m = { cat: 'gift', color: '#d4a387', ribbon: '#c94c4c' };
+    try { if (metaStr && metaStr.startsWith('{')) m = JSON.parse(metaStr); } catch(e) {}
+    const g = new THREE.Group();
+    const mainMat = new THREE.MeshStandardMaterial({ color: m.color || '#d4a387' });
+
+    if (m.cat === 'flower') {
+      const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.08, 0.16, 12), new THREE.MeshStandardMaterial({ color: 0xc97b63 }));
+      pot.position.y = 0.08;
+      const bud = new THREE.Mesh(new THREE.SphereGeometry(0.12, 12, 12), mainMat);
+      bud.position.y = 0.24;
+      g.add(pot, bud);
+    } else if (m.cat === 'candle') {
+      const body = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.28, 16), mainMat);
+      body.position.y = 0.14;
+      const flame = new THREE.Mesh(new THREE.SphereGeometry(0.035, 8, 8), new THREE.MeshBasicMaterial({ color: 0xffb703 }));
+      flame.position.y = 0.31;
+      g.add(body, flame);
+    } else if (m.cat === 'bear') {
+      const body = new THREE.Mesh(new THREE.SphereGeometry(0.14, 12, 12), mainMat);
+      body.position.y = 0.14;
+      const head = new THREE.Mesh(new THREE.SphereGeometry(0.11, 12, 12), mainMat);
+      head.position.y = 0.31;
+      const ear1 = new THREE.Mesh(new THREE.SphereGeometry(0.04, 8, 8), mainMat); ear1.position.set(-0.08, 0.4, 0);
+      const ear2 = new THREE.Mesh(new THREE.SphereGeometry(0.04, 8, 8), mainMat); ear2.position.set(0.08, 0.4, 0);
+      g.add(body, head, ear1, ear2);
+    } else if (m.cat === 'home') {
+      const base = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.11, 0.22, 16), mainMat);
+      base.position.y = 0.11;
+      const top = new THREE.Mesh(new THREE.SphereGeometry(0.12, 12, 12), new THREE.MeshStandardMaterial({ color: 0x6c8a64 }));
+      top.position.y = 0.24;
+      g.add(base, top);
+    } else {
+      const geo = m.shape === 'دائري أنيق' ? new THREE.CylinderGeometry(0.15, 0.15, 0.24, 20) :
+                  m.shape === 'مستطيل طويل' ? new THREE.BoxGeometry(0.32, 0.2, 0.22) : new THREE.BoxGeometry(0.25, 0.25, 0.25);
+      const boxMesh = new THREE.Mesh(geo, mainMat);
+      boxMesh.position.y = 0.13;
+      const ribMat = new THREE.MeshStandardMaterial({ color: m.ribbon || '#c94c4c' });
+      const rib = new THREE.Mesh(new THREE.BoxGeometry(0.27, 0.26, 0.05), ribMat);
+      rib.position.y = 0.13;
+      g.add(boxMesh, rib);
     }
+    return g;
   }
+
+  function drawAll3DItems(metaList) {
+    while (itemsGroup.children.length) itemsGroup.remove(itemsGroup.children[0]);
+    const list = metaList.slice(0, 24);
+    list.forEach((metaStr, i) => {
+      const obj = build3DItem(metaStr);
+      const a = (i / Math.max(list.length, 6)) * Math.PI * 2;
+      const r = 1.68 + (i % 3) * 0.35;
+      obj.position.set(Math.cos(a) * r, 0, Math.sin(a) * r);
+      obj.rotation.y = a;
+      itemsGroup.add(obj);
+    });
+  }
+
   (function loop() { requestAnimationFrame(loop); controls.update(); renderer.render(scene, camera); })();
 
   const db = window.supabase.createClient('https://' + 'jrjaunebpnipjumiqfkc' + '.supabase.co', 'sb_publishable_ceGsaUqC4z7rVFzYiNmmHA_o9oshPXu');
   const houseId = new URLSearchParams(location.search).get('id');
   const nameIn = document.getElementById('houseName');
-  let icon = '🎁';
   const okEmail = e => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
-
-  document.querySelectorAll('.ico').forEach(el => el.onclick = () => {
-    document.querySelectorAll('.ico').forEach(i => i.classList.remove('active'));
-    el.classList.add('active'); icon = el.dataset.v;
-  });
 
   if (houseId) {
     document.getElementById('createBox').classList.add('hidden');
@@ -196,10 +348,12 @@
     if (error || !h) { alert('الرابط غير موجود!'); location.href = '?'; return; }
     nameIn.value = h.owner_name;
     document.title = h.owner_name + ' | رسائل إلى 2027';
-    document.getElementById('desc').innerText = 'اتركي هدية ورسالة ذكرى في "' + h.owner_name + '" لتُفتح بعد سنة كاملة.';
-    const { data: cnt } = await db.rpc('get_message_count', { target_house_id: id });
-    document.getElementById('countTxt').innerText = 'عدد الهدايا والرسائل حول البيت: ' + (cnt || 0);
-    drawGifts(cnt || 0);
+    document.getElementById('desc').innerText = 'صمّمي هدية واتركي رسالة ذكرى في "' + h.owner_name + '" لتُفتح بعد سنة كاملة.';
+
+    const { data: iconsData } = await db.rpc('get_house_icons', { target_house_id: id });
+    const iconsArr = iconsData || [];
+    document.getElementById('countTxt').innerText = 'عدد الهدايا والأغراض حول البيت: ' + iconsArr.length;
+    drawAll3DItems(iconsArr);
 
     const end = new Date(h.unlock_at).getTime();
     const tick = () => {
@@ -224,19 +378,30 @@
     if (!okEmail(se)) return alert('أدخلي بريداً إلكترونياً صحيحاً!');
     if (!tx) return alert('اكتبي رسالتكِ أولاً!');
     const btn = document.getElementById('sendBtn'); btn.innerText = 'جاري القفل...'; btn.disabled = true;
-    const { error } = await db.from('messages').insert([{ house_id: houseId, sender_name: sn, sender_email: se, icon, content: tx }]);
-    btn.innerText = 'إرسال وقفل الرسالة 🔒'; btn.disabled = false;
+
+    const metaString = JSON.stringify(currentSelection);
+    const { error } = await db.from('messages').insert([{ house_id: houseId, sender_name: sn, sender_email: se, icon: metaString, content: tx }]);
+    btn.innerText = 'وضع الهدية وقفل الرسالة 🔒'; btn.disabled = false;
     if (error) return alert('تعذر الإرسال: ' + error.message);
-    alert('تم وضع هديتكِ وقفل رسالتكِ لمدة سنة بنجاح! 🎁🔒');
+
+    alert('تم وضع هديتكِ المخصصة وقفل رسالتكِ لمدة سنة بنجاح! 🎁🔒');
     ['sName', 'sEmail', 'sMsg'].forEach(x => document.getElementById(x).value = '');
     document.getElementById('formCard').classList.add('hidden');
     loadHouse(houseId);
   }
 
+  function formatMeta(iconStr) {
+    try {
+      const m = JSON.parse(iconStr);
+      const details = [m.shape, m.variety, m.scent, m.item].filter(Boolean).join(' • ');
+      return m.title + (details ? ' (' + details + ')' : '');
+    } catch(e) { return iconStr; }
+  }
+
   async function loadMsgs(id) {
     const { data } = await db.from('messages').select('*').eq('house_id', id).order('created_at', { ascending: true });
     const list = document.getElementById('msgsList');
-    list.innerHTML = (!data || !data.length) ? 'لا توجد رسائل.' : data.map(m => `<div class="msg"><div class="msg-top"><span>${m.icon} ${m.sender_name}</span><small>${new Date(m.created_at).toLocaleDateString('ar-SA')}</small></div><div>${m.content}</div></div>`).join('');
+    list.innerHTML = (!data || !data.length) ? 'لا توجد رسائل.' : data.map(m => `<div class="msg"><div class="msg-top"><span>${m.sender_name}</span><small>${new Date(m.created_at).toLocaleDateString('ar-SA')}</small></div><div class="msg-meta">${formatMeta(m.icon)}</div><div>${m.content}</div></div>`).join('');
     document.getElementById('msgsCard').classList.remove('hidden');
   }
 
