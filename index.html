@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>رسائل إلى 2027 | البيت 3D</title>
+    <script>document.write('<li'+'nk href="https://fonts.'+'https://googleapis.com" rel="stylesheet">');</script>
+
   <script>
     const addScript = (u) => document.write('<scr'+'ipt src="https://' + u + '"><\/scr'+'ipt>');
     addScript('cdn.jsdelivr.net/npm/@supabase/supabase-js@2');
@@ -11,15 +13,16 @@
     addScript('cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js');
   </script>
   <style>
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    * { box-sizing: border-box; font-family: 'Tajawal', sans-serif; }
     body { margin: 0; background: #f6f3eb; color: #4a4238; display: flex; flex-direction: column; align-items: center; min-height: 100vh; padding: 16px; }
     .container { width: 100%; max-width: 450px; text-align: center; }
-    h1 { margin: 4px 0; font-size: 24px; }
+    h1 { margin: 4px 0; font-size: 25px; }
     .sub { margin: 0 0 12px; font-size: 13.5px; color: #6e6356; line-height: 1.5; }
-    .canvas-box { position: relative; width: 100%; height: 310px; margin: 0 auto 16px; border-radius: 20px; overflow: hidden; background: linear-gradient(180deg, #e8efe6 0%, #f3ede0 100%); box-shadow: 0 10px 25px rgba(74,66,56,0.1); border: 1px solid #e2dacb; touch-action: none; }
+    .canvas-box { position: relative; width: 100%; height: 330px; margin: 0 auto 16px; border-radius: 20px; overflow: hidden; background: linear-gradient(180deg, #e8efe6 0%, #f3ede0 100%); box-shadow: 0 10px 25px rgba(74,66,56,0.1); border: 1px solid #e2dacb; touch-action: none; }
     #scene3d { width: 100%; height: 100%; display: block; cursor: grab; }
     .sign { position: absolute; top: 14px; left: 50%; transform: translateX(-50%); background: rgba(255,253,249,0.94); border: 1.5px solid #d4a387; padding: 6px 18px; border-radius: 50px; z-index: 10; min-width: 180px; }
-    .sign input { border: none; background: transparent; text-align: center; font-size: 18px; font-weight: 700; color: #4a4238; outline: none; width: 100%; }
+    .sign input { border: none; background: transparent; text-align: center; font-family: 'Amiri', serif; font-size: 18px; font-weight: 700; color: #4a4238; outline: none; width: 100%; }
+    .mode-badge { position: absolute; top: 14px; left: 50%; transform: translateX(-50%); background: #7c8b76; color: #fff; font-size: 13px; font-weight: 700; padding: 6px 18px; border-radius: 50px; z-index: 10; }
     .hint { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); background: rgba(74,66,56,0.65); color: #fff; font-size: 11px; padding: 4px 12px; border-radius: 20px; pointer-events: none; }
     .card { background: #fffdf9; border: 1px solid #e2dacb; border-radius: 16px; padding: 18px; margin-bottom: 14px; }
     .timer { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 12px 0; }
@@ -30,9 +33,6 @@
     .btn { width: 100%; padding: 13px; border: none; border-radius: 12px; background: #7c8b76; color: #fff; font-size: 15px; font-weight: 700; cursor: pointer; margin-top: 8px; }
     .btn-accent { background: #d4a387; }
     .btn-outline { background: transparent; border: 1.5px solid #7c8b76; color: #7c8b76; }
-    .preview-stage { width: 100%; height: 155px; background: radial-gradient(circle, #fffdf9 0%, #efe9dc 100%); border: 1.5px solid #e2dacb; border-radius: 14px; margin: 8px 0 12px; position: relative; overflow: hidden; }
-    #preview3d { width: 100%; height: 100%; display: block; }
-    .preview-badge { position: absolute; top: 8px; right: 10px; background: rgba(124,139,118,0.15); color: #5c6b56; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 12px; }
     .cats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 8px 0; }
     .cat-btn { padding: 8px 4px; border: 1.5px solid #e2dacb; border-radius: 12px; background: #fff; cursor: pointer; font-size: 12px; font-weight: 700; color: #4a4238; }
     .cat-btn span { display: block; font-size: 20px; margin-bottom: 2px; }
@@ -44,7 +44,7 @@
     .chip.selected { background: #7c8b76; color: #fff; border-color: #7c8b76; font-weight: 700; }
     .swatches { display: flex; gap: 8px; margin-bottom: 6px; }
     .swatch { width: 28px; height: 28px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1.5px #ccc; cursor: pointer; }
-    .swatch.selected { box-shadow: 0 0 0 2.5px #4a4238; transform: scale(1.1); }
+    .swatch.selected { box-shadow: 0 0 0 2.5px #4a4238; transform: scale(1.12); }
     .msg { background: #fff; border-right: 4px solid #d4a387; padding: 12px; border-radius: 10px; text-align: right; margin-bottom: 10px; border: 1px solid #e2dacb; }
     .msg-top { display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 4px; color: #7c8b76; }
     .msg-meta { font-size: 11.5px; color: #8c7f70; background: #f6f3eb; padding: 4px 8px; border-radius: 6px; margin-bottom: 6px; display: inline-block; }
@@ -55,18 +55,22 @@
 <div class="container">
   <h1>رسائل إلى 2027 💌</h1>
   <p class="sub" id="desc">اكتبي اسمكِ في لوحة البيت بالأسفل وسجلي بريدكِ الإلكتروني، لتستقبلي رسائل صديقاتكِ وتُفتح بعد سنة كاملة.</p>
+
   <div class="canvas-box" id="box3d">
-    <div class="sign"><input type="text" id="houseName" placeholder="اكتبي اسم بيتكِ هنا..." maxlength="18" /></div>
+    <div class="sign" id="signBox"><input type="text" id="houseName" placeholder="اكتبي اسم بيتكِ هنا..." maxlength="18" /></div>
+    <div class="mode-badge hidden" id="previewBadge">✨ معاينة هديتكِ 3D</div>
     <canvas id="scene3d"></canvas>
-    <div class="hint">👆 اسحبي بإصبعكِ لتدوير البيت 360°</div>
+    <div class="hint">👆 اسحبي بإصبعكِ للتدوير 360°</div>
   </div>
+
   <div id="createBox" class="card">
     <p style="margin:0 0 8px; font-size:14px; font-weight:700;">سجّلي بريدكِ الإلكتروني لإنشاء رابط بيتكِ:</p>
     <input type="email" id="ownerEmail" class="field" placeholder="البريد الإلكتروني (example@email.com)" />
     <button class="btn" id="createBtn" onclick="createHouse()">اصنعي رابطي الخاص ✨</button>
   </div>
+
   <div id="viewBox" class="hidden">
-    <div class="card">
+    <div id="houseInfoCard" class="card">
       <div id="badge" style="font-weight:700; color:#7c8b76;">🔒 الرسائل مغلقة لمدة سنة</div>
       <div class="timer" id="timerGrid">
         <div class="t-box"><span id="d">365</span><small>يوم</small></div>
@@ -77,12 +81,13 @@
       <p id="countTxt" style="margin:5px 0 10px; font-size:14px;">عدد الهدايا والأغراض حول البيت: 0</p>
       <button class="btn btn-outline" onclick="copyLink()">🔗 انسخي رابط بيتكِ لمشاركته</button>
     </div>
-    <button class="btn btn-accent" id="toggleBtn" onclick="openDesigner()">🎁 صمّمي هديتكِ واتركي رسالة</button>
-    <div id="formCard" class="card hidden" style="margin-top:12px;">
-      <h3 style="margin:0 0 6px;">✨ صمّمي هديتكِ وشاهديها 3D</h3>
-      <div class="preview-stage" id="previewBox">
-        <span class="preview-badge">معاينة حية 3D ✨</span>
-        <canvas id="preview3d"></canvas>
+
+    <button class="btn btn-accent" id="toggleBtn" onclick="toggleDesigner(true)">🎁 صمّمي هديتكِ واتركي رسالة</button>
+
+    <div id="formCard" class="card hidden" style="margin-top:8px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <h3 style="margin:0; font-size:16px;">✨ اختاري وخصّصي هديتكِ</h3>
+        <button type="button" onclick="toggleDesigner(false)" style="background:#eee; border:none; padding:5px 12px; border-radius:12px; font-size:12px; cursor:pointer;">رجوع للبيت 🏡</button>
       </div>
       <div class="cats">
         <button type="button" class="cat-btn active" onclick="selectCat('gift', this)"><span>🎁</span>هدية</button>
@@ -97,10 +102,12 @@
       <textarea id="sMsg" rows="3" placeholder="اكتبي رسالتكِ التي ستُفتح بعد سنة..."></textarea>
       <button class="btn" id="sendBtn" onclick="sendMsg()">وضع الهدية وقفل الرسالة 🔒</button>
     </div>
+
     <div id="msgsCard" class="card hidden" style="margin-top:12px;">
       <h3>🎉 انفتحت الكبسولة! هذه رسائلكِ وهداياكِ:</h3>
       <div id="msgsList"></div>
     </div>
+
     <div class="card" style="background:#f0ece1; margin-top:14px;">
       <p style="margin:0 0 6px; font-size:14px;">هل أعجبتكِ الفكرة؟</p>
       <a href="?" class="btn" style="display:block; text-decoration:none; background:#5c5346;">🏡 اصنعي بيتكِ الخاص مجاناً</a>
@@ -132,89 +139,144 @@
     ]}
   };
 
-  let currentCat = 'gift', currentSelection = {}, designerOpen = false;
+  let currentCat = 'gift', currentSelection = {}, isDesigning = false;
 
   function build3DItem(metaInput) {
     let m = typeof metaInput === 'object' ? metaInput : { cat: 'gift', color: '#e8a598', ribbon: '#c94c4c' };
     try { if (typeof metaInput === 'string' && metaInput.startsWith('{')) m = JSON.parse(metaInput); } catch(e) {}
     const g = new THREE.Group();
-    const mainMat = new THREE.MeshStandardMaterial({ color: m.color || '#e8a598', roughness: 0.5 });
-    const ribMat = new THREE.MeshStandardMaterial({ color: m.ribbon || '#c94c4c', roughness: 0.4 });
+    const mainMat = new THREE.MeshStandardMaterial({ color: m.color || '#e8a598', roughness: 0.45 });
+    const ribMat = new THREE.MeshStandardMaterial({ color: m.ribbon || '#c94c4c', roughness: 0.35 });
 
     if (m.cat === 'flower') {
-      const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.1, 0.2, 12), new THREE.MeshStandardMaterial({ color: 0xc97b63 })); pot.position.y = 0.1; g.add(pot);
+      const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.11, 0.22, 16), new THREE.MeshStandardMaterial({ color: 0xc97b63 })); pot.position.y = 0.11; g.add(pot);
       const stemMat = new THREE.MeshStandardMaterial({ color: 0x588157 });
-      const offsets = [[-0.04, 0], [0.04, 0.03], [0, -0.04]];
-      offsets.forEach(([ox, oz]) => {
-        const s = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.32, 6), stemMat); s.position.set(ox, 0.25, oz);
-        const fGeo = m.variety === 'لافندر' ? new THREE.ConeGeometry(0.045, 0.16, 8) : m.variety === 'جوري' ? new THREE.DodecahedronGeometry(0.075, 0) : new THREE.SphereGeometry(0.065, 10, 10);
-        const f = new THREE.Mesh(fGeo, mainMat); f.position.set(ox, 0.4, oz);
+      [[-0.045, 0], [0.045, 0.03], [0, -0.045]].forEach(([ox, oz]) => {
+        const s = new THREE.Mesh(new THREE.CylinderGeometry(0.013, 0.013, 0.34, 8), stemMat); s.position.set(ox, 0.27, oz);
+        const fGeo = m.variety === 'لافندر' ? new THREE.ConeGeometry(0.048, 0.18, 10) : m.variety === 'جوري' ? new THREE.DodecahedronGeometry(0.08, 1) : new THREE.SphereGeometry(0.07, 12, 12);
+        const f = new THREE.Mesh(fGeo, mainMat); f.position.set(ox, 0.43, oz);
         g.add(s, f);
       });
     } else if (m.cat === 'candle') {
-      const body = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.32, 14), mainMat); body.position.y = 0.16;
-      const flame = new THREE.Mesh(new THREE.SphereGeometry(0.038, 8, 8), new THREE.MeshBasicMaterial({ color: 0xffb703 })); flame.position.y = 0.36;
-      g.add(body, flame);
+      const plate = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.16, 0.03, 18), new THREE.MeshStandardMaterial({ color: 0xe2dacb })); plate.position.y = 0.015;
+      const body = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 0.34, 18), mainMat); body.position.y = 0.18;
+      const flame = new THREE.Mesh(new THREE.SphereGeometry(0.04, 10, 10), new THREE.MeshBasicMaterial({ color: 0xffb703 })); flame.position.y = 0.39;
+      g.add(plate, body, flame);
     } else if (m.cat === 'bear') {
-      const body = new THREE.Mesh(new THREE.SphereGeometry(0.16, 12, 12), mainMat); body.position.y = 0.16;
-      const head = new THREE.Mesh(new THREE.SphereGeometry(0.12, 12, 12), mainMat); head.position.y = 0.36;
-      const e1 = new THREE.Mesh(new THREE.SphereGeometry(0.045, 8, 8), mainMat); e1.position.set(-0.09, 0.46, 0);
-      const e2 = new THREE.Mesh(new THREE.SphereGeometry(0.045, 8, 8), mainMat); e2.position.set(0.09, 0.46, 0);
-      const bow = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.045, 0.04), ribMat); bow.position.set(0, 0.26, 0.12);
-      g.add(body, head, e1, e2, bow);
+      const body = new THREE.Mesh(new THREE.SphereGeometry(0.17, 16, 16), mainMat); body.position.y = 0.17;
+      const head = new THREE.Mesh(new THREE.SphereGeometry(0.13, 16, 16), mainMat); head.position.y = 0.38;
+      const e1 = new THREE.Mesh(new THREE.SphereGeometry(0.048, 10, 10), mainMat); e1.position.set(-0.1, 0.48, 0);
+      const e2 = new THREE.Mesh(new THREE.SphereGeometry(0.048, 10, 10), mainMat); e2.position.set(0.1, 0.48, 0);
+      const bow = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.05, 0.04), ribMat); bow.position.set(0, 0.27, 0.13);
+      const a1 = new THREE.Mesh(new THREE.SphereGeometry(0.055, 10, 10), mainMat); a1.position.set(-0.17, 0.2, 0.05);
+      const a2 = new THREE.Mesh(new THREE.SphereGeometry(0.055, 10, 10), mainMat); a2.position.set(0.17, 0.2, 0.05);
+      g.add(body, head, e1, e2, bow, a1, a2);
     } else if (m.cat === 'home') {
       if (m.item && m.item.includes('كوب')) {
-        const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.11, 0.22, 14), mainMat); cup.position.y = 0.11;
-        const hdl = new THREE.Mesh(new THREE.TorusGeometry(0.055, 0.016, 6, 12), mainMat); hdl.position.set(0.13, 0.11, 0);
-        g.add(cup, hdl);
+        const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.12, 0.24, 18), mainMat); cup.position.y = 0.12;
+        const hdl = new THREE.Mesh(new THREE.TorusGeometry(0.06, 0.018, 8, 16), mainMat); hdl.position.set(0.14, 0.12, 0);
+        const cof = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.02, 16), new THREE.MeshStandardMaterial({ color: 0x5c3a21 })); cof.position.y = 0.23;
+        g.add(cup, hdl, cof);
       } else if (m.item && m.item.includes('وسادة')) {
-        const pil = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.22, 0.11), mainMat); pil.position.y = 0.13; g.add(pil);
+        const pil = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.24, 0.12), mainMat); pil.position.y = 0.14; pil.rotation.x = -0.2; g.add(pil);
       } else if (m.item && m.item.includes('فانوس')) {
-        const gls = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.24, 8), new THREE.MeshStandardMaterial({ color: 0xffe699, emissive: 0xffcc4d, emissiveIntensity: 0.6 })); gls.position.y = 0.14;
-        const cap = new THREE.Mesh(new THREE.ConeGeometry(0.15, 0.12, 8), mainMat); cap.position.y = 0.31;
-        g.add(gls, cap);
+        const base = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.16, 0.05, 8), mainMat); base.position.y = 0.025;
+        const gls = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.26, 8), new THREE.MeshStandardMaterial({ color: 0xffe699, emissive: 0xffcc4d, emissiveIntensity: 0.6 })); gls.position.y = 0.18;
+        const cap = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.13, 8), mainMat); cap.position.y = 0.36;
+        g.add(base, gls, cap);
       } else {
-        const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.1, 0.18, 12), mainMat); pot.position.y = 0.09;
-        const plt = new THREE.Mesh(new THREE.DodecahedronGeometry(0.13, 0), new THREE.MeshStandardMaterial({ color: 0x6c8a64 })); plt.position.y = 0.24;
+        const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.11, 0.19, 16), mainMat); pot.position.y = 0.095;
+        const plt = new THREE.Mesh(new THREE.DodecahedronGeometry(0.14, 1), new THREE.MeshStandardMaterial({ color: 0x6c8a64 })); plt.position.y = 0.26;
         g.add(pot, plt);
       }
     } else {
-      const geo = m.shape === 'دائري أنيق' ? new THREE.CylinderGeometry(0.17, 0.17, 0.25, 16) :
-                  m.shape === 'مستطيل طويل' ? new THREE.BoxGeometry(0.36, 0.2, 0.22) : new THREE.BoxGeometry(0.26, 0.26, 0.26);
-      const bx = new THREE.Mesh(geo, mainMat); bx.position.y = 0.13;
-      const r1 = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.27, 0.045), ribMat); r1.position.y = 0.13;
-      const r2 = new THREE.Mesh(new THREE.BoxGeometry(0.045, 0.27, 0.32), ribMat); r2.position.y = 0.13;
-      g.add(bx, r1, r2);
+      const geo = m.shape === 'دائري أنيق' ? new THREE.CylinderGeometry(0.18, 0.18, 0.26, 20) :
+                  m.shape === 'مستطيل طويل' ? new THREE.BoxGeometry(0.38, 0.2, 0.24) : new THREE.BoxGeometry(0.28, 0.28, 0.28);
+      const bx = new THREE.Mesh(geo, mainMat); bx.position.y = 0.14;
+      const r1 = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.29, 0.045), ribMat); r1.position.y = 0.14;
+      const r2 = new THREE.Mesh(new THREE.BoxGeometry(0.045, 0.29, 0.36), ribMat); r2.position.y = 0.14;
+      const bow = new THREE.Mesh(new THREE.TorusKnotGeometry(0.055, 0.016, 24, 8), ribMat); bow.position.y = m.shape === 'مستطيل طويل' ? 0.26 : 0.31;
+      g.add(bx, r1, r2, bow);
     }
     return g;
   }
 
-  const pBox = document.getElementById('previewBox'), pScene = new THREE.Scene();
-  const pCamera = new THREE.PerspectiveCamera(40, 2, 0.1, 20);
-  pCamera.position.set(0, 0.65, 1.35); pCamera.lookAt(0, 0.2, 0);
-  const pRenderer = new THREE.WebGLRenderer({ canvas: document.getElementById('preview3d'), antialias: true, alpha: true });
-  pRenderer.setPixelRatio(1);
-  pScene.add(new THREE.AmbientLight(0xffffff, 0.9));
-  const pLight = new THREE.DirectionalLight(0xfff5e4, 0.8); pLight.position.set(2, 4, 3); pScene.add(pLight);
-  const pHolder = new THREE.Group(); pScene.add(pHolder);
+  // --- مشهد 3D واحد ذكي يبدّل بين البيت وبين المعاينة الحية ---
+  const box = document.getElementById('box3d'), scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(45, box.clientWidth / box.clientHeight, 0.1, 50);
+  camera.position.set(0, 3.2, 6.8);
+  const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('scene3d'), antialias: true, alpha: true });
+  renderer.setSize(box.clientWidth, box.clientHeight);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
 
-  function updateLivePreview() {
-    while (pHolder.children.length) pHolder.remove(pHolder.children);
-    const itemMesh = build3DItem(currentSelection);
-    itemMesh.scale.set(1.5, 1.5, 1.5);
-    pHolder.add(itemMesh);
+  scene.add(new THREE.AmbientLight(0xfff9f0, 0.9));
+  const light = new THREE.DirectionalLight(0xfff2dc, 0.85); light.position.set(5, 8, 6); scene.add(light);
+  const controls = new THREE.OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true; controls.enablePan = false; controls.autoRotate = true; controls.autoRotateSpeed = 1.2;
+
+  const house = new THREE.Group(); scene.add(house);
+  const ground = new THREE.Mesh(new THREE.CylinderGeometry(3.2, 3.2, 0.25, 28), new THREE.MeshStandardMaterial({ color: 0xa3b899 })); ground.position.y = -0.12; house.add(ground);
+  const walls = new THREE.Mesh(new THREE.BoxGeometry(2.4, 1.8, 2.0), new THREE.MeshStandardMaterial({ color: 0xf7efe1 })); walls.position.y = 0.9; house.add(walls);
+  const roof = new THREE.Mesh(new THREE.ConeGeometry(2.05, 1.25, 4), new THREE.MeshStandardMaterial({ color: 0xc97b63 })); roof.position.y = 2.4; roof.rotation.y = Math.PI / 4; house.add(roof);
+  const chimney = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.8, 0.35), new THREE.MeshStandardMaterial({ color: 0x9e6350 })); chimney.position.set(0.65, 2.5, -0.35); house.add(chimney);
+  const door = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.95, 0.08), new THREE.MeshStandardMaterial({ color: 0x8c6239 })); door.position.set(0, 0.48, 1.01); house.add(door);
+
+  const winMat = new THREE.MeshStandardMaterial({ color: 0xffe699, emissive: 0xffcc4d, emissiveIntensity: 0.45 });
+  [[-0.7, 1.1, 1.01], [0.7, 1.1, 1.01]].forEach(p => { const w = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.45, 0.08), winMat); w.position.set(...p); house.add(w); });
+  [[1.21, 1.0, 0], [-1.21, 1.0, 0]].forEach(p => { const w = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.45, 0.45), winMat); w.position.set(...p); house.add(w); });
+  [[-1.8, 0.9], [1.8, -0.7]].forEach(([x, z]) => {
+    const t = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.1, 0.4, 8), new THREE.MeshStandardMaterial({ color: 0x6e4f32 })); t.position.set(x, 0.2, z);
+    const l = new THREE.Mesh(new THREE.ConeGeometry(0.42, 0.95, 10), new THREE.MeshStandardMaterial({ color: 0x6c8a64 })); l.position.set(x, 0.75, z);
+    house.add(t, l);
+  });
+
+  const itemsGroup = new THREE.Group(); house.add(itemsGroup);
+  function drawAll3DItems(metaList) {
+    while (itemsGroup.children.length) itemsGroup.remove(itemsGroup.children[0]);
+    const list = metaList.slice(0, 20);
+    list.forEach((metaStr, i) => {
+      const obj = build3DItem(metaStr);
+      const a = (i / Math.max(list.length, 6)) * Math.PI * 2, r = 1.68 + (i % 3) * 0.35;
+      obj.position.set(Math.cos(a) * r, 0, Math.sin(a) * r); obj.rotation.y = a;
+      itemsGroup.add(obj);
+    });
   }
 
-  function openDesigner() {
-    const card = document.getElementById('formCard');
-    card.classList.toggle('hidden');
-    designerOpen = !card.classList.contains('hidden');
-    if (designerOpen) {
-      pCamera.aspect = pBox.clientWidth / pBox.clientHeight;
-      pCamera.updateProjectionMatrix();
-      pRenderer.setSize(pBox.clientWidth, pBox.clientHeight);
-      updateLivePreview();
+  // مجموعة المعاينة الحية في نفس المشهد
+  const previewGroup = new THREE.Group();
+  previewGroup.visible = false;
+  scene.add(previewGroup);
+  function refresh3DPreview() {
+    while (previewGroup.children.length) previewGroup.remove(previewGroup.children[0]);
+    const ped = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.95, 0.12, 24), new THREE.MeshStandardMaterial({ color: 0xe6decb }));
+    ped.position.y = -0.06;
+    const obj = build3DItem(currentSelection);
+    obj.scale.set(2.8, 2.8, 2.8);
+    previewGroup.add(ped, obj);
+  }
+
+  function toggleDesigner(open) {
+    isDesigning = open;
+    document.getElementById('formCard').classList.toggle('hidden', !open);
+    document.getElementById('toggleBtn').classList.toggle('hidden', open);
+    document.getElementById('houseInfoCard').classList.toggle('hidden', open);
+    document.getElementById('signBox').classList.toggle('hidden', open);
+    document.getElementById('previewBadge').classList.toggle('hidden', !open);
+
+    house.visible = !open;
+    previewGroup.visible = open;
+
+    if (open) {
+      refresh3DPreview();
+      camera.position.set(0, 1.5, 3.2);
+      controls.target.set(0, 0.5, 0);
+      controls.minDistance = 2; controls.maxDistance = 5;
+    } else {
+      camera.position.set(0, 3.2, 6.8);
+      controls.target.set(0, 0.8, 0);
+      controls.minDistance = 4.5; controls.maxDistance = 10;
     }
+    controls.update();
   }
 
   function selectCat(cat, btnEl) {
@@ -236,85 +298,28 @@
         if (f.type === 'chips') {
           item.className = 'chip' + (idx === 0 ? ' selected' : ''); item.innerText = opt;
           if (idx === 0) currentSelection[f.key] = opt;
-          item.onclick = () => { wrap.querySelectorAll('.chip').forEach(c => c.classList.remove('selected')); item.classList.add('selected'); currentSelection[f.key] = opt; updateLivePreview(); };
+          item.onclick = () => { wrap.querySelectorAll('.chip').forEach(c => c.classList.remove('selected')); item.classList.add('selected'); currentSelection[f.key] = opt; refresh3DPreview(); };
         } else {
           item.className = 'swatch' + (idx === 0 ? ' selected' : ''); item.style.backgroundColor = opt;
           if (idx === 0) currentSelection[f.key] = opt;
-          item.onclick = () => { wrap.querySelectorAll('.swatch').forEach(s => s.classList.remove('selected')); item.classList.add('selected'); currentSelection[f.key] = opt; updateLivePreview(); };
+          item.onclick = () => { wrap.querySelectorAll('.swatch').forEach(s => s.classList.remove('selected')); item.classList.add('selected'); currentSelection[f.key] = opt; refresh3DPreview(); };
         }
         wrap.appendChild(item);
       });
       panel.appendChild(wrap);
     });
-    updateLivePreview();
+    if (isDesigning) refresh3DPreview();
   }
   renderCustomPanel();
 
-  const box = document.getElementById('box3d'), scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(45, box.clientWidth / box.clientHeight, 0.1, 50);
-  camera.position.set(0, 3.2, 6.8);
-  const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('scene3d'), antialias: true, alpha: true });
-  renderer.setSize(box.clientWidth, box.clientHeight);
-  renderer.setPixelRatio(1);
-
-  scene.add(new THREE.AmbientLight(0xfff9f0, 0.85));
-  const light = new THREE.DirectionalLight(0xfff2dc, 0.8); light.position.set(5, 8, 6); scene.add(light);
-
-  const controls = new THREE.OrbitControls(camera, renderer.domElement);
-  controls.enableDamping = true; controls.enablePan = false;
-  controls.minDistance = 4.5; controls.maxDistance = 10; controls.maxPolarAngle = Math.PI / 2.05;
-  controls.autoRotate = true; controls.autoRotateSpeed = 1.0;
-
-  const house = new THREE.Group(); scene.add(house);
-  const ground = new THREE.Mesh(new THREE.CylinderGeometry(3.2, 3.2, 0.25, 24), new THREE.MeshStandardMaterial({ color: 0xa3b899 })); ground.position.y = -0.12; house.add(ground);
-  const walls = new THREE.Mesh(new THREE.BoxGeometry(2.4, 1.8, 2.0), new THREE.MeshStandardMaterial({ color: 0xf7efe1 })); walls.position.y = 0.9; house.add(walls);
-  const roof = new THREE.Mesh(new THREE.ConeGeometry(2.05, 1.25, 4), new THREE.MeshStandardMaterial({ color: 0xc97b63 })); roof.position.y = 2.4; roof.rotation.y = Math.PI / 4; house.add(roof);
-  const chimney = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.8, 0.35), new THREE.MeshStandardMaterial({ color: 0x9e6350 })); chimney.position.set(0.65, 2.5, -0.35); house.add(chimney);
-  const door = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.95, 0.08), new THREE.MeshStandardMaterial({ color: 0x8c6239 })); door.position.set(0, 0.48, 1.01); house.add(door);
-
-  const winMat = new THREE.MeshStandardMaterial({ color: 0xffe699, emissive: 0xffcc4d, emissiveIntensity: 0.45 });
-  const frontWins = [[-0.7, 1.1, 1.01], [0.7, 1.1, 1.01]];
-  frontWins.forEach(p => { const w = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.45, 0.08), winMat); w.position.set(...p); house.add(w); });
-  const sideWins = [[1.21, 1.0, 0], [-1.21, 1.0, 0]];
-  sideWins.forEach(p => { const w = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.45, 0.45), winMat); w.position.set(...p); house.add(w); });
-
-  const treePos = [[-1.8, 0.9], [1.8, -0.7]];
-  treePos.forEach(([x, z]) => {
-    const t = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.1, 0.4, 8), new THREE.MeshStandardMaterial({ color: 0x6e4f32 })); t.position.set(x, 0.2, z);
-    const l = new THREE.Mesh(new THREE.ConeGeometry(0.42, 0.95, 10), new THREE.MeshStandardMaterial({ color: 0x6c8a64 })); l.position.set(x, 0.75, z);
-    house.add(t, l);
-  });
-
-  const itemsGroup = new THREE.Group(); house.add(itemsGroup);
-  function drawAll3DItems(metaList) {
-    while (itemsGroup.children.length) itemsGroup.remove(itemsGroup.children);
-    const list = metaList.slice(0, 20);
-    list.forEach((metaStr, i) => {
-      const obj = build3DItem(metaStr);
-      const a = (i / Math.max(list.length, 6)) * Math.PI * 2, r = 1.68 + (i % 3) * 0.35;
-      obj.position.set(Math.cos(a) * r, 0, Math.sin(a) * r); obj.rotation.y = a;
-      itemsGroup.add(obj);
-    });
-  }
-
-  (function loop() {
-    requestAnimationFrame(loop);
-    controls.update();
-    renderer.render(scene, camera);
-    if (designerOpen) { pHolder.rotation.y += 0.025; pRenderer.render(pScene, pCamera); }
-  })();
+  (function loop() { requestAnimationFrame(loop); controls.update(); renderer.render(scene, camera); })();
 
   const db = window.supabase.createClient('https://' + 'jrjaunebpnipjumiqfkc' + '.supabase.co', 'sb_publishable_ceGsaUqC4z7rVFzYiNmmHA_o9oshPXu');
   const houseId = new URLSearchParams(location.search).get('id');
   const nameIn = document.getElementById('houseName');
   const okEmail = e => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
 
-  if (houseId) {
-    document.getElementById('createBox').classList.add('hidden');
-    document.getElementById('viewBox').classList.remove('hidden');
-    nameIn.readOnly = true;
-    loadHouse(houseId);
-  }
+  if (houseId) { document.getElementById('createBox').classList.add('hidden'); document.getElementById('viewBox').classList.remove('hidden'); nameIn.readOnly = true; loadHouse(houseId); }
 
   async function createHouse() {
     const n = nameIn.value.trim(), em = document.getElementById('ownerEmail').value.trim();
@@ -329,10 +334,8 @@
   async function loadHouse(id) {
     const { data: h, error } = await db.from('houses').select('*').eq('id', id).single();
     if (error || !h) { alert('الرابط غير موجود!'); location.href = '?'; return; }
-    nameIn.value = h.owner_name;
-    document.title = h.owner_name + ' | رسائل إلى 2027';
+    nameIn.value = h.owner_name; document.title = h.owner_name + ' | رسائل إلى 2027';
     document.getElementById('desc').innerText = 'صمّمي هدية واتركي رسالة ذكرى في "' + h.owner_name + '" لتُفتح بعد سنة كاملة.';
-
     const { data: iconsData } = await db.rpc('get_house_icons', { target_house_id: id });
     const iconsArr = Array.isArray(iconsData) ? iconsData : [];
     document.getElementById('countTxt').innerText = 'عدد الهدايا والأغراض حول البيت: ' + iconsArr.length;
@@ -361,25 +364,17 @@
     if (!okEmail(se)) return alert('أدخلي بريداً إلكترونياً صحيحاً!');
     if (!tx) return alert('اكتبي رسالتكِ أولاً!');
     const btn = document.getElementById('sendBtn'); btn.innerText = 'جاري القفل...'; btn.disabled = true;
-
-    const metaString = JSON.stringify(currentSelection);
-    const { error } = await db.from('messages').insert([{ house_id: houseId, sender_name: sn, sender_email: se, icon: metaString, content: tx }]);
+    const { error } = await db.from('messages').insert([{ house_id: houseId, sender_name: sn, sender_email: se, icon: JSON.stringify(currentSelection), content: tx }]);
     btn.innerText = 'وضع الهدية وقفل الرسالة 🔒'; btn.disabled = false;
     if (error) return alert('تعذر الإرسال: ' + error.message);
-
     alert('تم وضع هديتكِ المخصصة وقفل رسالتكِ لمدة سنة بنجاح! 🎁🔒');
     ['sName', 'sEmail', 'sMsg'].forEach(x => document.getElementById(x).value = '');
-    document.getElementById('formCard').classList.add('hidden');
-    designerOpen = false;
+    toggleDesigner(false);
     loadHouse(houseId);
   }
 
   function formatMeta(iconStr) {
-    try {
-      const m = JSON.parse(iconStr);
-      const details = [m.shape, m.variety, m.scent, m.item].filter(Boolean).join(' • ');
-      return m.title + (details ? ' (' + details + ')' : '');
-    } catch(e) { return iconStr; }
+    try { const m = JSON.parse(iconStr); const d = [m.shape, m.variety, m.scent, m.item].filter(Boolean).join(' • '); return m.title + (d ? ' (' + d + ')' : ''); } catch(e) { return iconStr; }
   }
 
   async function loadMsgs(id) {
@@ -393,3 +388,4 @@
 </script>
 </body>
 </html>
+
