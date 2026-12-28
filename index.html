@@ -4,8 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>رسائل إلى 2027 | كبسولة البيت</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com" rel="stylesheet">
-  <script src="https://jsdelivr.net"></script>
+  <script src="https://unpkg.com"></script>
   <style>
     :root {
       --bg: #f6f3eb;
@@ -18,8 +20,8 @@
     * { box-sizing: border-box; font-family: 'Tajawal', sans-serif; }
     body {
       margin: 0;
-      background-color: var(--bg);
-      color: var(--text);
+      background-color: #f6f3eb;
+      color: #4a4238;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -199,9 +201,10 @@
 </div>
 
 <script>
-  const SUPABASE_URL = 'https://supabase.co';
+  const projectRef = 'jrjaunebpnipjumiqfkc';
+  const SUPABASE_URL = 'https://' + projectRef + '.supabase.co';
   const SUPABASE_ANON_KEY = 'sb_publishable_ceGsaUqC4z7rVFzYiNmmHA_o9oshPXu';
-  const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
   const urlParams = new URLSearchParams(window.location.search);
   const houseId = urlParams.get('id');
@@ -245,10 +248,3 @@
       .from('houses')
       .insert([{ owner_name: rawName, owner_email: ownerEmail }])
       .select()
-      .single();
-
-    if (error) {
-      alert('حدث خطأ أثناء الإنشاء: ' + error.message);
-      console.error(error);
-      return;
-    }
