@@ -33,8 +33,12 @@
     .btn-accent { background: #d4a387; }
     .btn-outline { background: transparent; border: 1.5px solid #7c8b76; color: #7c8b76; }
     
-    /* أزرار الفئات والتخصيص */
-    .cats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 10px 0; }
+    /* شاشة المعاينة الحية للقطعة 3D */
+    .preview-stage { width: 100%; height: 170px; background: radial-gradient(circle, #fffdf9 0%, #efe9dc 100%); border: 1.5px solid #e2dacb; border-radius: 14px; margin: 8px 0 12px; position: relative; overflow: hidden; }
+    #preview3d { width: 100%; height: 100%; display: block; }
+    .preview-badge { position: absolute; top: 8px; right: 10px; background: rgba(124,139,118,0.15); color: #5c6b56; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 12px; }
+
+    .cats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 8px 0; }
     .cat-btn { padding: 8px 4px; border: 1.5px solid #e2dacb; border-radius: 12px; background: #fff; cursor: pointer; font-size: 12px; font-weight: 700; color: #4a4238; transition: 0.2s; }
     .cat-btn span { display: block; font-size: 20px; margin-bottom: 2px; }
     .cat-btn.active { border-color: #7c8b76; background: #eef2ec; transform: translateY(-2px); }
@@ -84,10 +88,17 @@
       <button class="btn btn-outline" onclick="copyLink()">🔗 انسخي رابط بيتكِ لمشاركته</button>
     </div>
 
-    <button class="btn btn-accent" id="toggleBtn" onclick="document.getElementById('formCard').classList.toggle('hidden')">🎁 صمّمي هديتكِ واتركي رسالة</button>
+    <button class="btn btn-accent" id="toggleBtn" onclick="openDesigner()">🎁 صمّمي هديتكِ واتركي رسالة</button>
 
     <div id="formCard" class="card hidden" style="margin-top:12px;">
-      <h3 style="margin:0 0 8px;">✨ اختاري هديتكِ للبيت</h3>
+      <h3 style="margin:0 0 6px;">✨ صمّمي هديتكِ وشاهديها 3D</h3>
+      
+      <!-- شاشة المعاينة الحية للقطعة -->
+      <div class="preview-stage" id="previewBox">
+        <span class="preview-badge">معاينة حية 3D ✨</span>
+        <canvas id="preview3d"></canvas>
+      </div>
+
       <div class="cats" id="catButtons">
         <button type="button" class="cat-btn active" onclick="selectCat('gift', this)"><span>🎁</span>هدية</button>
         <button type="button" class="cat-btn" onclick="selectCat('flower', this)"><span>🌷</span>وردة</button>
@@ -96,7 +107,6 @@
         <button type="button" class="cat-btn" onclick="selectCat('home', this)"><span>🏠</span>أداة بيت</button>
       </div>
 
-      <!-- لوحة التخصيص المتغيرة حسب الاختيار -->
       <div class="custom-panel" id="customPanel"></div>
 
       <input type="text" id="sName" class="field" placeholder="اسمكِ أو لقبكِ" maxlength="25" />
@@ -118,14 +128,13 @@
 </div>
 
 <script>
-  // --- 1. إعدادات التخصيص لكل فئة ---
   const configs = {
     gift: {
       title: '🎁 هدية مغلفة',
       fields: [
         { key: 'shape', label: 'شكل البوكس:', type: 'chips', opts: ['مربع كلاسيك', 'دائري أنيق', 'مستطيل طويل'] },
         { key: 'color', label: 'لون البوكس:', type: 'colors', opts: ['#e8a598', '#a3b899', '#f2d0a9', '#b8bedd', '#ffffff'] },
-        { key: 'ribbon', label: 'لون الشريطة:', type: 'colors', opts: ['#d4a373', '#c94c4c', '#5c5346', '#e07a5f', '#ffd166'] }
+        { key: 'ribbon', label: 'لون الشريطة:', type: 'colors', opts: ['#c94c4c', '#d4a373', '#5c5346', '#e07a5f', '#ffd166'] }
       ]
     },
     flower: {
@@ -161,6 +170,126 @@
   let currentCat = 'gift';
   let currentSelection = {};
 
+  function build3DItem(metaInput) {
+    let m = typeof metaInput === 'object' ? metaInput : { cat: 'gift', color: '#e8a598', ribbon: '#c94c4c' };
+    try { if (typeof metaInput === 'string' && metaInput.startsWith('{')) m = JSON.parse(metaInput); } catch(e) {}
+    const g = new THREE.Group();
+    const mainMat = new THREE.MeshStandardMaterial({ color: m.color || '#e8a598', roughness: 0.5 });
+    const ribMat = new THREE.MeshStandardMaterial({ color: m.ribbon || '#c94c4c', roughness: 0.4 });
+
+    if (m.cat === 'flower') {
+      const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.1, 0.2, 16), new THREE.MeshStandardMaterial({ color: 0xc97b63 }));
+      pot.position.y = 0.1; g.add(pot);
+      const stemMat = new THREE.MeshStandardMaterial({ color: 0x588157 });
+      if (m.variety === 'لافندر') {
+        [[-0.04, 0], [0.04, 0.02], [0, -0.04]].forEach(([ox, oz]) => {
+          const s = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.35), stemMat); s.position.set(ox, 0.28, oz);
+          const f = new THREE.Mesh(new THREE.ConeGeometry(0.045, 0.18, 10), mainMat); f.position.set(ox, 0.44, oz);
+          g.add(s, f);
+        });
+      } else if (m.variety === 'جوري') {
+        [[-0.05, 0.03], [0.05, 0.03], [0, -0.05]].forEach(([ox, oz]) => {
+          const s = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.28), stemMat); s.position.set(ox, 0.24, oz);
+          const rose = new THREE.Mesh(new THREE.DodecahedronGeometry(0.08, 1), mainMat); rose.position.set(ox, 0.38, oz);
+          g.add(s, rose);
+        });
+      } else {
+        [[-0.05, 0.02], [0.05, -0.02], [0, 0.04]].forEach(([ox, oz]) => {
+          const s = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.3), stemMat); s.position.set(ox, 0.25, oz);
+          const tulip = new THREE.Mesh(new THREE.SphereGeometry(0.065, 12, 12), mainMat); tulip.scale.set(0.85, 1.35, 0.85); tulip.position.set(ox, 0.4, oz);
+          g.add(s, tulip);
+        });
+      }
+    } else if (m.cat === 'candle') {
+      const plate = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.15, 0.03, 18), new THREE.MeshStandardMaterial({ color: 0xe2dacb }));
+      plate.position.y = 0.015;
+      const body = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.32, 20), mainMat);
+      body.position.y = 0.18;
+      const wick = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.04), new THREE.MeshBasicMaterial({ color: 0x333333 }));
+      wick.position.y = 0.35;
+      const flame = new THREE.Mesh(new THREE.SphereGeometry(0.038, 10, 10), new THREE.MeshBasicMaterial({ color: 0xffb703 }));
+      flame.scale.set(0.8, 1.4, 0.8); flame.position.y = 0.39;
+      g.add(plate, body, wick, flame);
+    } else if (m.cat === 'bear') {
+      const body = new THREE.Mesh(new THREE.SphereGeometry(0.17, 16, 16), mainMat); body.position.y = 0.17;
+      const head = new THREE.Mesh(new THREE.SphereGeometry(0.13, 16, 16), mainMat); head.position.y = 0.38;
+      const ear1 = new THREE.Mesh(new THREE.SphereGeometry(0.048, 10, 10), mainMat); ear1.position.set(-0.1, 0.48, 0);
+      const ear2 = new THREE.Mesh(new THREE.SphereGeometry(0.048, 10, 10), mainMat); ear2.position.set(0.1, 0.48, 0);
+      const bow = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.05, 0.04), ribMat); bow.position.set(0, 0.27, 0.13);
+      const arm1 = new THREE.Mesh(new THREE.SphereGeometry(0.055, 10, 10), mainMat); arm1.position.set(-0.17, 0.2, 0.05);
+      const arm2 = new THREE.Mesh(new THREE.SphereGeometry(0.055, 10, 10), mainMat); arm2.position.set(0.17, 0.2, 0.05);
+      g.add(body, head, ear1, ear2, bow, arm1, arm2);
+    } else if (m.cat === 'home') {
+      if (m.item && m.item.includes('كوب')) {
+        const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.11, 0.22, 18), mainMat); cup.position.y = 0.11;
+        const handle = new THREE.Mesh(new THREE.TorusGeometry(0.06, 0.018, 8, 16), mainMat); handle.position.set(0.13, 0.11, 0);
+        const coffee = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.02, 16), new THREE.MeshStandardMaterial({ color: 0x5c3a21 })); coffee.position.y = 0.21;
+        g.add(cup, handle, coffee);
+      } else if (m.item && m.item.includes('وسادة')) {
+        const pillow = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.24, 0.12), mainMat); pillow.position.y = 0.14; pillow.rotation.x = -0.2;
+        g.add(pillow);
+      } else if (m.item && m.item.includes('فانوس')) {
+        const base = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.15, 0.05, 8), mainMat); base.position.y = 0.025;
+        const glass = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.24, 8), new THREE.MeshStandardMaterial({ color: 0xffe699, emissive: 0xffcc4d, emissiveIntensity: 0.6 })); glass.position.y = 0.17;
+        const cap = new THREE.Mesh(new THREE.ConeGeometry(0.15, 0.12, 8), mainMat); cap.position.y = 0.34;
+        g.add(base, glass, cap);
+      } else {
+        const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.1, 0.18, 16), mainMat); pot.position.y = 0.09;
+        const plant = new THREE.Mesh(new THREE.DodecahedronGeometry(0.14, 1), new THREE.MeshStandardMaterial({ color: 0x6c8a64 })); plant.position.y = 0.25;
+        g.add(pot, plant);
+      }
+    } else {
+      if (m.shape === 'دائري أنيق') {
+        const boxMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.26, 24), mainMat); boxMesh.position.y = 0.13;
+        const rib1 = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.27, 0.05), ribMat); rib1.position.y = 0.13;
+        const rib2 = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.27, 0.38), ribMat); rib2.position.y = 0.13;
+        g.add(boxMesh, rib1, rib2);
+      } else if (m.shape === 'مستطيل طويل') {
+        const boxMesh = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.2, 0.24), mainMat); boxMesh.position.y = 0.1;
+        const rib1 = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.21, 0.05), ribMat); rib1.position.y = 0.1;
+        const rib2 = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.21, 0.26), ribMat); rib2.position.y = 0.1;
+        g.add(boxMesh, rib1, rib2);
+      } else {
+        const boxMesh = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.28, 0.28), mainMat); boxMesh.position.y = 0.14;
+        const rib1 = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.29, 0.05), ribMat); rib1.position.y = 0.14;
+        const rib2 = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.29, 0.3), ribMat); rib2.position.y = 0.14;
+        g.add(boxMesh, rib1, rib2);
+      }
+      const bow = new THREE.Mesh(new THREE.TorusKnotGeometry(0.055, 0.016, 32, 8), ribMat);
+      bow.position.y = m.shape === 'مستطيل طويل' ? 0.23 : 0.3;
+      g.add(bow);
+    }
+    return g;
+  }
+
+  const pBox = document.getElementById('previewBox');
+  const pScene = new THREE.Scene();
+  const pCamera = new THREE.PerspectiveCamera(40, 2, 0.1, 50);
+  pCamera.position.set(0, 0.65, 1.35);
+  pCamera.lookAt(0, 0.2, 0);
+  const pRenderer = new THREE.WebGLRenderer({ canvas: document.getElementById('preview3d'), antialias: true, alpha: true });
+  pScene.add(new THREE.AmbientLight(0xffffff, 0.9));
+  const pLight = new THREE.DirectionalLight(0xfff5e4, 0.8); pLight.position.set(2, 4, 3); pScene.add(pLight);
+  const pHolder = new THREE.Group(); pScene.add(pHolder);
+
+  function updateLivePreview() {
+    while (pHolder.children.length) pHolder.remove(pHolder.children);
+    const itemMesh = build3DItem(currentSelection);
+    itemMesh.scale.set(1.5, 1.5, 1.5);
+    pHolder.add(itemMesh);
+  }
+
+  function openDesigner() {
+    const card = document.getElementById('formCard');
+    card.classList.toggle('hidden');
+    if (!card.classList.contains('hidden')) {
+      pCamera.aspect = pBox.clientWidth / pBox.clientHeight;
+      pCamera.updateProjectionMatrix();
+      pRenderer.setSize(pBox.clientWidth, pBox.clientHeight);
+      updateLivePreview();
+    }
+  }
+
   function selectCat(cat, btnEl) {
     currentCat = cat;
     document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
@@ -175,13 +304,8 @@
     panel.innerHTML = '';
 
     cfg.fields.forEach(f => {
-      const lbl = document.createElement('span');
-      lbl.className = 'opt-label';
-      lbl.innerText = f.label;
-      panel.appendChild(lbl);
-
-      const wrap = document.createElement('div');
-      wrap.className = f.type === 'chips' ? 'chips' : 'swatches';
+      const lbl = document.createElement('span'); lbl.className = 'opt-label'; lbl.innerText = f.label; panel.appendChild(lbl);
+      const wrap = document.createElement('div'); wrap.className = f.type === 'chips' ? 'chips' : 'swatches';
 
       f.opts.forEach((opt, idx) => {
         const item = document.createElement('div');
@@ -191,8 +315,7 @@
           if (idx === 0) currentSelection[f.key] = opt;
           item.onclick = () => {
             wrap.querySelectorAll('.chip').forEach(c => c.classList.remove('selected'));
-            item.classList.add('selected');
-            currentSelection[f.key] = opt;
+            item.classList.add('selected'); currentSelection[f.key] = opt; updateLivePreview();
           };
         } else {
           item.className = 'swatch' + (idx === 0 ? ' selected' : '');
@@ -200,14 +323,14 @@
           if (idx === 0) currentSelection[f.key] = opt;
           item.onclick = () => {
             wrap.querySelectorAll('.swatch').forEach(s => s.classList.remove('selected'));
-            item.classList.add('selected');
-            currentSelection[f.key] = opt;
+            item.classList.add('selected'); currentSelection[f.key] = opt; updateLivePreview();
           };
         }
         wrap.appendChild(item);
       });
       panel.appendChild(wrap);
     });
+    updateLivePreview();
   }
   renderCustomPanel();
 
@@ -220,9 +343,7 @@
   renderer.setPixelRatio(window.devicePixelRatio);
 
   scene.add(new THREE.AmbientLight(0xfff9f0, 0.85));
-  const light = new THREE.DirectionalLight(0xfff2dc, 0.8);
-  light.position.set(5, 8, 6);
-  scene.add(light);
+  const light = new THREE.DirectionalLight(0xfff2dc, 0.8); light.position.set(5, 8, 6); scene.add(light);
 
   const controls = new THREE.OrbitControls(camera, renderer.domElement);
   controls.enableDamping = true; controls.enablePan = false;
@@ -230,23 +351,12 @@
   controls.maxPolarAngle = Math.PI / 2.05;
   controls.autoRotate = true; controls.autoRotateSpeed = 1.1;
 
-  const house = new THREE.Group();
-  scene.add(house);
-
-  const ground = new THREE.Mesh(new THREE.CylinderGeometry(3.2, 3.2, 0.25, 36), new THREE.MeshStandardMaterial({ color: 0xa3b899 }));
-  ground.position.y = -0.12; house.add(ground);
-
-  const walls = new THREE.Mesh(new THREE.BoxGeometry(2.4, 1.8, 2.0), new THREE.MeshStandardMaterial({ color: 0xf7efe1 }));
-  walls.position.y = 0.9; house.add(walls);
-
-  const roof = new THREE.Mesh(new THREE.ConeGeometry(2.05, 1.25, 4), new THREE.MeshStandardMaterial({ color: 0xc97b63 }));
-  roof.position.y = 2.4; roof.rotation.y = Math.PI / 4; house.add(roof);
-
-  const chimney = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.8, 0.35), new THREE.MeshStandardMaterial({ color: 0x9e6350 }));
-  chimney.position.set(0.65, 2.5, -0.35); house.add(chimney);
-
-  const door = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.95, 0.08), new THREE.MeshStandardMaterial({ color: 0x8c6239 }));
-  door.position.set(0, 0.48, 1.01); house.add(door);
+  const house = new THREE.Group(); scene.add(house);
+  const ground = new THREE.Mesh(new THREE.CylinderGeometry(3.2, 3.2, 0.25, 36), new THREE.MeshStandardMaterial({ color: 0xa3b899 })); ground.position.y = -0.12; house.add(ground);
+  const walls = new THREE.Mesh(new THREE.BoxGeometry(2.4, 1.8, 2.0), new THREE.MeshStandardMaterial({ color: 0xf7efe1 })); walls.position.y = 0.9; house.add(walls);
+  const roof = new THREE.Mesh(new THREE.ConeGeometry(2.05, 1.25, 4), new THREE.MeshStandardMaterial({ color: 0xc97b63 })); roof.position.y = 2.4; roof.rotation.y = Math.PI / 4; house.add(roof);
+  const chimney = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.8, 0.35), new THREE.MeshStandardMaterial({ color: 0x9e6350 })); chimney.position.set(0.65, 2.5, -0.35); house.add(chimney);
+  const door = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.95, 0.08), new THREE.MeshStandardMaterial({ color: 0x8c6239 })); door.position.set(0, 0.48, 1.01); house.add(door);
 
   const winMat = new THREE.MeshStandardMaterial({ color: 0xffe699, emissive: 0xffcc4d, emissiveIntensity: 0.45 });
   [[-0.7, 1.1, 1.01], [0.7, 1.1, 1.01]].forEach(p => { const w = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.45, 0.08), winMat); w.position.set(...p); house.add(w); });
@@ -258,68 +368,25 @@
     house.add(t, l);
   });
 
-  const itemsGroup = new THREE.Group();
-  house.add(itemsGroup);
-
-  function build3DItem(metaStr) {
-    let m = { cat: 'gift', color: '#d4a387', ribbon: '#c94c4c' };
-    try { if (metaStr && metaStr.startsWith('{')) m = JSON.parse(metaStr); } catch(e) {}
-    const g = new THREE.Group();
-    const mainMat = new THREE.MeshStandardMaterial({ color: m.color || '#d4a387' });
-
-    if (m.cat === 'flower') {
-      const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.08, 0.16, 12), new THREE.MeshStandardMaterial({ color: 0xc97b63 }));
-      pot.position.y = 0.08;
-      const bud = new THREE.Mesh(new THREE.SphereGeometry(0.12, 12, 12), mainMat);
-      bud.position.y = 0.24;
-      g.add(pot, bud);
-    } else if (m.cat === 'candle') {
-      const body = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.28, 16), mainMat);
-      body.position.y = 0.14;
-      const flame = new THREE.Mesh(new THREE.SphereGeometry(0.035, 8, 8), new THREE.MeshBasicMaterial({ color: 0xffb703 }));
-      flame.position.y = 0.31;
-      g.add(body, flame);
-    } else if (m.cat === 'bear') {
-      const body = new THREE.Mesh(new THREE.SphereGeometry(0.14, 12, 12), mainMat);
-      body.position.y = 0.14;
-      const head = new THREE.Mesh(new THREE.SphereGeometry(0.11, 12, 12), mainMat);
-      head.position.y = 0.31;
-      const ear1 = new THREE.Mesh(new THREE.SphereGeometry(0.04, 8, 8), mainMat); ear1.position.set(-0.08, 0.4, 0);
-      const ear2 = new THREE.Mesh(new THREE.SphereGeometry(0.04, 8, 8), mainMat); ear2.position.set(0.08, 0.4, 0);
-      g.add(body, head, ear1, ear2);
-    } else if (m.cat === 'home') {
-      const base = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.11, 0.22, 16), mainMat);
-      base.position.y = 0.11;
-      const top = new THREE.Mesh(new THREE.SphereGeometry(0.12, 12, 12), new THREE.MeshStandardMaterial({ color: 0x6c8a64 }));
-      top.position.y = 0.24;
-      g.add(base, top);
-    } else {
-      const geo = m.shape === 'دائري أنيق' ? new THREE.CylinderGeometry(0.15, 0.15, 0.24, 20) :
-                  m.shape === 'مستطيل طويل' ? new THREE.BoxGeometry(0.32, 0.2, 0.22) : new THREE.BoxGeometry(0.25, 0.25, 0.25);
-      const boxMesh = new THREE.Mesh(geo, mainMat);
-      boxMesh.position.y = 0.13;
-      const ribMat = new THREE.MeshStandardMaterial({ color: m.ribbon || '#c94c4c' });
-      const rib = new THREE.Mesh(new THREE.BoxGeometry(0.27, 0.26, 0.05), ribMat);
-      rib.position.y = 0.13;
-      g.add(boxMesh, rib);
-    }
-    return g;
-  }
-
+  const itemsGroup = new THREE.Group(); house.add(itemsGroup);
   function drawAll3DItems(metaList) {
-    while (itemsGroup.children.length) itemsGroup.remove(itemsGroup.children[0]);
+    while (itemsGroup.children.length) itemsGroup.remove(itemsGroup.children);
     const list = metaList.slice(0, 24);
     list.forEach((metaStr, i) => {
       const obj = build3DItem(metaStr);
-      const a = (i / Math.max(list.length, 6)) * Math.PI * 2;
-      const r = 1.68 + (i % 3) * 0.35;
-      obj.position.set(Math.cos(a) * r, 0, Math.sin(a) * r);
-      obj.rotation.y = a;
+      const a = (i / Math.max(list.length, 6)) * Math.PI * 2, r = 1.68 + (i % 3) * 0.35;
+      obj.position.set(Math.cos(a) * r, 0, Math.sin(a) * r); obj.rotation.y = a;
       itemsGroup.add(obj);
     });
   }
 
-  (function loop() { requestAnimationFrame(loop); controls.update(); renderer.render(scene, camera); })();
+  (function loop() {
+    requestAnimationFrame(loop);
+    controls.update();
+    renderer.render(scene, camera);
+    pHolder.rotation.y += 0.025;
+    pRenderer.render(pScene, pCamera);
+  })();
 
   const db = window.supabase.createClient('https://' + 'jrjaunebpnipjumiqfkc' + '.supabase.co', 'sb_publishable_ceGsaUqC4z7rVFzYiNmmHA_o9oshPXu');
   const houseId = new URLSearchParams(location.search).get('id');
