@@ -4,8 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>رسائل إلى 2027 | البيت 3D</title>
-    <script>document.write('<li'+'nk href="https://fonts.'+'https://googleapis.com" rel="stylesheet">');</script>
-
   <script>
     const addScript = (u) => document.write('<scr'+'ipt src="https://' + u + '"><\/scr'+'ipt>');
     addScript('cdn.jsdelivr.net/npm/@supabase/supabase-js@2');
@@ -13,7 +11,7 @@
     addScript('cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js');
   </script>
   <style>
-    * { box-sizing: border-box; font-family: 'Tajawal', sans-serif; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body { margin: 0; background: #f6f3eb; color: #4a4238; display: flex; flex-direction: column; align-items: center; min-height: 100vh; padding: 16px; }
     .container { width: 100%; max-width: 450px; text-align: center; }
     h1 { margin: 4px 0; font-size: 25px; }
@@ -21,7 +19,7 @@
     .canvas-box { position: relative; width: 100%; height: 330px; margin: 0 auto 16px; border-radius: 20px; overflow: hidden; background: linear-gradient(180deg, #e8efe6 0%, #f3ede0 100%); box-shadow: 0 10px 25px rgba(74,66,56,0.1); border: 1px solid #e2dacb; touch-action: none; }
     #scene3d { width: 100%; height: 100%; display: block; cursor: grab; }
     .sign { position: absolute; top: 14px; left: 50%; transform: translateX(-50%); background: rgba(255,253,249,0.94); border: 1.5px solid #d4a387; padding: 6px 18px; border-radius: 50px; z-index: 10; min-width: 180px; }
-    .sign input { border: none; background: transparent; text-align: center; font-family: 'Amiri', serif; font-size: 18px; font-weight: 700; color: #4a4238; outline: none; width: 100%; }
+    .sign input { border: none; background: transparent; text-align: center; font-size: 18px; font-weight: 700; color: #4a4238; outline: none; width: 100%; }
     .mode-badge { position: absolute; top: 14px; left: 50%; transform: translateX(-50%); background: #7c8b76; color: #fff; font-size: 13px; font-weight: 700; padding: 6px 18px; border-radius: 50px; z-index: 10; }
     .hint { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); background: rgba(74,66,56,0.65); color: #fff; font-size: 11px; padding: 4px 12px; border-radius: 20px; pointer-events: none; }
     .card { background: #fffdf9; border: 1px solid #e2dacb; border-radius: 16px; padding: 18px; margin-bottom: 14px; }
@@ -55,20 +53,17 @@
 <div class="container">
   <h1>رسائل إلى 2027 💌</h1>
   <p class="sub" id="desc">اكتبي اسمكِ في لوحة البيت بالأسفل وسجلي بريدكِ الإلكتروني، لتستقبلي رسائل صديقاتكِ وتُفتح بعد سنة كاملة.</p>
-
   <div class="canvas-box" id="box3d">
     <div class="sign" id="signBox"><input type="text" id="houseName" placeholder="اكتبي اسم بيتكِ هنا..." maxlength="18" /></div>
     <div class="mode-badge hidden" id="previewBadge">✨ معاينة هديتكِ 3D</div>
     <canvas id="scene3d"></canvas>
     <div class="hint">👆 اسحبي بإصبعكِ للتدوير 360°</div>
   </div>
-
   <div id="createBox" class="card">
     <p style="margin:0 0 8px; font-size:14px; font-weight:700;">سجّلي بريدكِ الإلكتروني لإنشاء رابط بيتكِ:</p>
     <input type="email" id="ownerEmail" class="field" placeholder="البريد الإلكتروني (example@email.com)" />
     <button class="btn" id="createBtn" onclick="createHouse()">اصنعي رابطي الخاص ✨</button>
   </div>
-
   <div id="viewBox" class="hidden">
     <div id="houseInfoCard" class="card">
       <div id="badge" style="font-weight:700; color:#7c8b76;">🔒 الرسائل مغلقة لمدة سنة</div>
@@ -81,9 +76,7 @@
       <p id="countTxt" style="margin:5px 0 10px; font-size:14px;">عدد الهدايا والأغراض حول البيت: 0</p>
       <button class="btn btn-outline" onclick="copyLink()">🔗 انسخي رابط بيتكِ لمشاركته</button>
     </div>
-
     <button class="btn btn-accent" id="toggleBtn" onclick="toggleDesigner(true)">🎁 صمّمي هديتكِ واتركي رسالة</button>
-
     <div id="formCard" class="card hidden" style="margin-top:8px;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
         <h3 style="margin:0; font-size:16px;">✨ اختاري وخصّصي هديتكِ</h3>
@@ -102,12 +95,10 @@
       <textarea id="sMsg" rows="3" placeholder="اكتبي رسالتكِ التي ستُفتح بعد سنة..."></textarea>
       <button class="btn" id="sendBtn" onclick="sendMsg()">وضع الهدية وقفل الرسالة 🔒</button>
     </div>
-
     <div id="msgsCard" class="card hidden" style="margin-top:12px;">
       <h3>🎉 انفتحت الكبسولة! هذه رسائلكِ وهداياكِ:</h3>
       <div id="msgsList"></div>
     </div>
-
     <div class="card" style="background:#f0ece1; margin-top:14px;">
       <p style="margin:0 0 6px; font-size:14px;">هل أعجبتكِ الفكرة؟</p>
       <a href="?" class="btn" style="display:block; text-decoration:none; background:#5c5346;">🏡 اصنعي بيتكِ الخاص مجاناً</a>
@@ -116,27 +107,27 @@
 </div>
 <script>
   const configs = {
-    gift: { title: '🎁 هدية مغلفة', fields: [
-      { key: 'shape', label: 'شكل البوكس:', type: 'chips', opts: ['مربع كلاسيك', 'دائري أنيق', 'مستطيل طويل'] },
-      { key: 'color', label: 'لون البوكس:', type: 'colors', opts: ['#e8a598', '#a3b899', '#f2d0a9', '#b8bedd', '#ffffff'] },
-      { key: 'ribbon', label: 'لون الشريطة:', type: 'colors', opts: ['#c94c4c', '#d4a373', '#5c5346', '#e07a5f', '#ffd166'] }
-    ]},
-    flower: { title: '🌷 باقة ورد', fields: [
-      { key: 'variety', label: 'نوع الورد:', type: 'chips', opts: ['توليب', 'جوري', 'لافندر'] },
-      { key: 'color', label: 'لون الورد:', type: 'colors', opts: ['#f28482', '#e63946', '#9d4edd', '#ffd166', '#fff1e6'] }
-    ]},
-    candle: { title: '🕯️ شمعة معطرة', fields: [
-      { key: 'color', label: 'لون الشمعة:', type: 'colors', opts: ['#fff8e7', '#f4acb7', '#cdb4db', '#b7e4c7', '#e5989b'] },
-      { key: 'scent', label: 'رائحة الشمعة:', type: 'chips', opts: ['فانيليا دافئة', 'عود ومسك', 'لافندر هادئ', 'فراولة وتوت'] }
-    ]},
-    bear: { title: '🧸 دب لطيف', fields: [
-      { key: 'color', label: 'لون الدب:', type: 'colors', opts: ['#9c6644', '#ede0d4', '#f4acb7', '#ddb892', '#ffffff'] },
-      { key: 'ribbon', label: 'لون الفيونكة:', type: 'colors', opts: ['#e63946', '#d4a373', '#7c8b76', '#ffafcc'] }
-    ]},
-    home: { title: '🏠 أداة بيت كتكوتة', fields: [
-      { key: 'item', label: 'اختاري القطعة:', type: 'chips', opts: ['كوب قهوة دافئ ☕', 'أصيص زرع صغير 🪴', 'وسادة مخملية 🛋️', 'فانوس حديقة 🏮'] },
-      { key: 'color', label: 'لون القطعة:', type: 'colors', opts: ['#d4a387', '#7c8b76', '#f2cc8f', '#cdb4db', '#ffffff'] }
-    ]}
+    gift: { title: '🎁 هدية مغلفة', fields: Array.of(
+      { key: 'shape', label: 'شكل البوكس:', type: 'chips', opts: Array.of('مربع كلاسيك', 'دائري أنيق', 'مستطيل طويل') },
+      { key: 'color', label: 'لون البوكس:', type: 'colors', opts: Array.of('#e8a598', '#a3b899', '#f2d0a9', '#b8bedd', '#ffffff') },
+      { key: 'ribbon', label: 'لون الشريطة:', type: 'colors', opts: Array.of('#c94c4c', '#d4a373', '#5c5346', '#e07a5f', '#ffd166') }
+    )},
+    flower: { title: '🌷 باقة ورد', fields: Array.of(
+      { key: 'variety', label: 'نوع الورد:', type: 'chips', opts: Array.of('توليب', 'جوري', 'لافندر') },
+      { key: 'color', label: 'لون الورد:', type: 'colors', opts: Array.of('#f28482', '#e63946', '#9d4edd', '#ffd166', '#fff1e6') }
+    )},
+    candle: { title: '🕯️ شمعة معطرة', fields: Array.of(
+      { key: 'color', label: 'لون الشمعة:', type: 'colors', opts: Array.of('#fff8e7', '#f4acb7', '#cdb4db', '#b7e4c7', '#e5989b') },
+      { key: 'scent', label: 'رائحة الشمعة:', type: 'chips', opts: Array.of('فانيليا دافئة', 'عود ومسك', 'لافندر هادئ', 'فراولة وتوت') }
+    )},
+    bear: { title: '🧸 دب لطيف', fields: Array.of(
+      { key: 'color', label: 'لون الدب:', type: 'colors', opts: Array.of('#9c6644', '#ede0d4', '#f4acb7', '#ddb892', '#ffffff') },
+      { key: 'ribbon', label: 'لون الفيونكة:', type: 'colors', opts: Array.of('#e63946', '#d4a373', '#7c8b76', '#ffafcc') }
+    )},
+    home: { title: '🏠 أداة بيت كتكوتة', fields: Array.of(
+      { key: 'item', label: 'اختاري القطعة:', type: 'chips', opts: Array.of('كوب قهوة دافئ ☕', 'أصيص زرع صغير 🪴', 'وسادة مخملية 🛋️', 'فانوس حديقة 🏮') },
+      { key: 'color', label: 'لون القطعة:', type: 'colors', opts: Array.of('#d4a387', '#7c8b76', '#f2cc8f', '#cdb4db', '#ffffff') }
+    )}
   };
 
   let currentCat = 'gift', currentSelection = {}, isDesigning = false;
@@ -151,12 +142,14 @@
     if (m.cat === 'flower') {
       const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.11, 0.22, 16), new THREE.MeshStandardMaterial({ color: 0xc97b63 })); pot.position.y = 0.11; g.add(pot);
       const stemMat = new THREE.MeshStandardMaterial({ color: 0x588157 });
-      [[-0.045, 0], [0.045, 0.03], [0, -0.045]].forEach(([ox, oz]) => {
-        const s = new THREE.Mesh(new THREE.CylinderGeometry(0.013, 0.013, 0.34, 8), stemMat); s.position.set(ox, 0.27, oz);
-        const fGeo = m.variety === 'لافندر' ? new THREE.ConeGeometry(0.048, 0.18, 10) : m.variety === 'جوري' ? new THREE.DodecahedronGeometry(0.08, 1) : new THREE.SphereGeometry(0.07, 12, 12);
-        const f = new THREE.Mesh(fGeo, mainMat); f.position.set(ox, 0.43, oz);
-        g.add(s, f);
-      });
+      const fGeo = m.variety === 'لافندر' ? new THREE.ConeGeometry(0.048, 0.18, 10) : m.variety === 'جوري' ? new THREE.DodecahedronGeometry(0.08, 1) : new THREE.SphereGeometry(0.07, 12, 12);
+      const s1 = new THREE.Mesh(new THREE.CylinderGeometry(0.013, 0.013, 0.34, 8), stemMat); s1.position.set(-0.045, 0.27, 0);
+      const f1 = new THREE.Mesh(fGeo, mainMat); f1.position.set(-0.045, 0.43, 0);
+      const s2 = new THREE.Mesh(new THREE.CylinderGeometry(0.013, 0.013, 0.34, 8), stemMat); s2.position.set(0.045, 0.27, 0.03);
+      const f2 = new THREE.Mesh(fGeo, mainMat); f2.position.set(0.045, 0.43, 0.03);
+      const s3 = new THREE.Mesh(new THREE.CylinderGeometry(0.013, 0.013, 0.34, 8), stemMat); s3.position.set(0, 0.27, -0.045);
+      const f3 = new THREE.Mesh(fGeo, mainMat); f3.position.set(0, 0.43, -0.045);
+      g.add(s1, f1, s2, f2, s3, f3);
     } else if (m.cat === 'candle') {
       const plate = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.16, 0.03, 18), new THREE.MeshStandardMaterial({ color: 0xe2dacb })); plate.position.y = 0.015;
       const body = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 0.34, 18), mainMat); body.position.y = 0.18;
@@ -201,7 +194,6 @@
     return g;
   }
 
-  // --- مشهد 3D واحد ذكي يبدّل بين البيت وبين المعاينة الحية ---
   const box = document.getElementById('box3d'), scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(45, box.clientWidth / box.clientHeight, 0.1, 50);
   camera.position.set(0, 3.2, 6.8);
@@ -222,17 +214,21 @@
   const door = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.95, 0.08), new THREE.MeshStandardMaterial({ color: 0x8c6239 })); door.position.set(0, 0.48, 1.01); house.add(door);
 
   const winMat = new THREE.MeshStandardMaterial({ color: 0xffe699, emissive: 0xffcc4d, emissiveIntensity: 0.45 });
-  [[-0.7, 1.1, 1.01], [0.7, 1.1, 1.01]].forEach(p => { const w = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.45, 0.08), winMat); w.position.set(...p); house.add(w); });
-  [[1.21, 1.0, 0], [-1.21, 1.0, 0]].forEach(p => { const w = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.45, 0.45), winMat); w.position.set(...p); house.add(w); });
-  [[-1.8, 0.9], [1.8, -0.7]].forEach(([x, z]) => {
-    const t = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.1, 0.4, 8), new THREE.MeshStandardMaterial({ color: 0x6e4f32 })); t.position.set(x, 0.2, z);
-    const l = new THREE.Mesh(new THREE.ConeGeometry(0.42, 0.95, 10), new THREE.MeshStandardMaterial({ color: 0x6c8a64 })); l.position.set(x, 0.75, z);
-    house.add(t, l);
-  });
+  const w1 = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.45, 0.08), winMat); w1.position.set(-0.7, 1.1, 1.01);
+  const w2 = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.45, 0.08), winMat); w2.position.set(0.7, 1.1, 1.01);
+  const w3 = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.45, 0.45), winMat); w3.position.set(1.21, 1.0, 0);
+  const w4 = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.45, 0.45), winMat); w4.position.set(-1.21, 1.0, 0);
+  house.add(w1, w2, w3, w4);
+
+  const t1 = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.1, 0.4, 8), new THREE.MeshStandardMaterial({ color: 0x6e4f32 })); t1.position.set(-1.8, 0.2, 0.9);
+  const l1 = new THREE.Mesh(new THREE.ConeGeometry(0.42, 0.95, 10), new THREE.MeshStandardMaterial({ color: 0x6c8a64 })); l1.position.set(-1.8, 0.75, 0.9);
+  const t2 = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.1, 0.4, 8), new THREE.MeshStandardMaterial({ color: 0x6e4f32 })); t2.position.set(1.8, 0.2, -0.7);
+  const l2 = new THREE.Mesh(new THREE.ConeGeometry(0.42, 0.95, 10), new THREE.MeshStandardMaterial({ color: 0x6c8a64 })); l2.position.set(1.8, 0.75, -0.7);
+  house.add(t1, l1, t2, l2);
 
   const itemsGroup = new THREE.Group(); house.add(itemsGroup);
   function drawAll3DItems(metaList) {
-    while (itemsGroup.children.length) itemsGroup.remove(itemsGroup.children[0]);
+    while (itemsGroup.children.length) itemsGroup.remove(itemsGroup.children.at(0));
     const list = metaList.slice(0, 20);
     list.forEach((metaStr, i) => {
       const obj = build3DItem(metaStr);
@@ -242,12 +238,12 @@
     });
   }
 
-  // مجموعة المعاينة الحية في نفس المشهد
   const previewGroup = new THREE.Group();
   previewGroup.visible = false;
   scene.add(previewGroup);
+
   function refresh3DPreview() {
-    while (previewGroup.children.length) previewGroup.remove(previewGroup.children[0]);
+    while (previewGroup.children.length) previewGroup.remove(previewGroup.children.at(0));
     const ped = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.95, 0.12, 24), new THREE.MeshStandardMaterial({ color: 0xe6decb }));
     ped.position.y = -0.06;
     const obj = build3DItem(currentSelection);
@@ -262,18 +258,14 @@
     document.getElementById('houseInfoCard').classList.toggle('hidden', open);
     document.getElementById('signBox').classList.toggle('hidden', open);
     document.getElementById('previewBadge').classList.toggle('hidden', !open);
-
     house.visible = !open;
     previewGroup.visible = open;
-
     if (open) {
       refresh3DPreview();
-      camera.position.set(0, 1.5, 3.2);
-      controls.target.set(0, 0.5, 0);
+      camera.position.set(0, 1.5, 3.2); controls.target.set(0, 0.5, 0);
       controls.minDistance = 2; controls.maxDistance = 5;
     } else {
-      camera.position.set(0, 3.2, 6.8);
-      controls.target.set(0, 0.8, 0);
+      camera.position.set(0, 3.2, 6.8); controls.target.set(0, 0.8, 0);
       controls.minDistance = 4.5; controls.maxDistance = 10;
     }
     controls.update();
@@ -326,7 +318,7 @@
     if (!n) { nameIn.focus(); return alert('اكتبي اسم بيتكِ في اللوحة العلوية أولاً!'); }
     if (!okEmail(em)) { document.getElementById('ownerEmail').focus(); return alert('الرجاء إدخال بريد إلكتروني صحيح!'); }
     const btn = document.getElementById('createBtn'); btn.innerText = 'جاري الإنشاء...'; btn.disabled = true;
-    const { data, error } = await db.from('houses').insert([{ owner_name: n, owner_email: em }]).select().single();
+    const { data, error } = await db.from('houses').insert(Array.of({ owner_name: n, owner_email: em })).select().single();
     if (error) { btn.innerText = 'اصنعي رابطي الخاص ✨'; btn.disabled = false; return alert('خطأ: ' + error.message); }
     location.href = '?id=' + data.id;
   }
@@ -337,7 +329,7 @@
     nameIn.value = h.owner_name; document.title = h.owner_name + ' | رسائل إلى 2027';
     document.getElementById('desc').innerText = 'صمّمي هدية واتركي رسالة ذكرى في "' + h.owner_name + '" لتُفتح بعد سنة كاملة.';
     const { data: iconsData } = await db.rpc('get_house_icons', { target_house_id: id });
-    const iconsArr = Array.isArray(iconsData) ? iconsData : [];
+    const iconsArr = Array.isArray(iconsData) ? iconsData : new Array();
     document.getElementById('countTxt').innerText = 'عدد الهدايا والأغراض حول البيت: ' + iconsArr.length;
     drawAll3DItems(iconsArr);
 
@@ -346,7 +338,7 @@
       const diff = end - Date.now();
       if (diff <= 0) {
         clearInterval(iv);
-        ['timerGrid', 'toggleBtn', 'formCard'].forEach(x => document.getElementById(x).classList.add('hidden'));
+        Array.of('timerGrid', 'toggleBtn', 'formCard').forEach(x => document.getElementById(x).classList.add('hidden'));
         document.getElementById('badge').innerText = '🔓 انتهت السنة! تم فتح الرسائل';
         loadMsgs(id); return;
       }
@@ -364,17 +356,17 @@
     if (!okEmail(se)) return alert('أدخلي بريداً إلكترونياً صحيحاً!');
     if (!tx) return alert('اكتبي رسالتكِ أولاً!');
     const btn = document.getElementById('sendBtn'); btn.innerText = 'جاري القفل...'; btn.disabled = true;
-    const { error } = await db.from('messages').insert([{ house_id: houseId, sender_name: sn, sender_email: se, icon: JSON.stringify(currentSelection), content: tx }]);
+    const { error } = await db.from('messages').insert(Array.of({ house_id: houseId, sender_name: sn, sender_email: se, icon: JSON.stringify(currentSelection), content: tx }));
     btn.innerText = 'وضع الهدية وقفل الرسالة 🔒'; btn.disabled = false;
     if (error) return alert('تعذر الإرسال: ' + error.message);
     alert('تم وضع هديتكِ المخصصة وقفل رسالتكِ لمدة سنة بنجاح! 🎁🔒');
-    ['sName', 'sEmail', 'sMsg'].forEach(x => document.getElementById(x).value = '');
+    Array.of('sName', 'sEmail', 'sMsg').forEach(x => document.getElementById(x).value = '');
     toggleDesigner(false);
     loadHouse(houseId);
   }
 
   function formatMeta(iconStr) {
-    try { const m = JSON.parse(iconStr); const d = [m.shape, m.variety, m.scent, m.item].filter(Boolean).join(' • '); return m.title + (d ? ' (' + d + ')' : ''); } catch(e) { return iconStr; }
+    try { const m = JSON.parse(iconStr); const d = Array.of(m.shape, m.variety, m.scent, m.item).filter(Boolean).join(' • '); return m.title + (d ? ' (' + d + ')' : ''); } catch(e) { return iconStr; }
   }
 
   async function loadMsgs(id) {
@@ -388,4 +380,3 @@
 </script>
 </body>
 </html>
-
