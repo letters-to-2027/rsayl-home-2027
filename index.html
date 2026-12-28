@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>رسائل إلى 2027 | البيت 3D</title>
-  <link href="https://googleapis.com" rel="stylesheet">
   <script>
     const addScript = (u) => document.write('<scr'+'ipt src="https://' + u + '"><\/scr'+'ipt>');
     addScript('cdn.jsdelivr.net/npm/@supabase/supabase-js@2');
@@ -12,16 +11,15 @@
     addScript('cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js');
   </script>
   <style>
-    * { box-sizing: border-box; font-family: 'Tajawal', sans-serif; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body { margin: 0; background: #f6f3eb; color: #4a4238; display: flex; flex-direction: column; align-items: center; min-height: 100vh; padding: 16px; }
     .container { width: 100%; max-width: 450px; text-align: center; }
-    h1 { margin: 4px 0; font-size: 25px; }
+    h1 { margin: 4px 0; font-size: 24px; }
     .sub { margin: 0 0 12px; font-size: 13.5px; color: #6e6356; line-height: 1.5; }
-    .canvas-box { position: relative; width: 100%; height: 340px; margin: 0 auto 16px; border-radius: 20px; overflow: hidden; background: linear-gradient(180deg, #e8efe6 0%, #f3ede0 100%); box-shadow: 0 10px 25px rgba(74,66,56,0.1); border: 1px solid #e2dacb; touch-action: none; }
+    .canvas-box { position: relative; width: 100%; height: 310px; margin: 0 auto 16px; border-radius: 20px; overflow: hidden; background: linear-gradient(180deg, #e8efe6 0%, #f3ede0 100%); box-shadow: 0 10px 25px rgba(74,66,56,0.1); border: 1px solid #e2dacb; touch-action: none; }
     #scene3d { width: 100%; height: 100%; display: block; cursor: grab; }
     .sign { position: absolute; top: 14px; left: 50%; transform: translateX(-50%); background: rgba(255,253,249,0.94); border: 1.5px solid #d4a387; padding: 6px 18px; border-radius: 50px; z-index: 10; min-width: 180px; }
-    .sign input { border: none; background: transparent; text-align: center; font-family: 'Amiri', serif; font-size: 18px; font-weight: 700; color: #4a4238; outline: none; width: 100%; }
-    .sign input::placeholder { font-family: 'Tajawal', sans-serif; font-size: 13px; color: #8c7f70; }
+    .sign input { border: none; background: transparent; text-align: center; font-size: 18px; font-weight: 700; color: #4a4238; outline: none; width: 100%; }
     .hint { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); background: rgba(74,66,56,0.65); color: #fff; font-size: 11px; padding: 4px 12px; border-radius: 20px; pointer-events: none; }
     .card { background: #fffdf9; border: 1px solid #e2dacb; border-radius: 16px; padding: 18px; margin-bottom: 14px; }
     .timer { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 12px 0; }
@@ -32,17 +30,13 @@
     .btn { width: 100%; padding: 13px; border: none; border-radius: 12px; background: #7c8b76; color: #fff; font-size: 15px; font-weight: 700; cursor: pointer; margin-top: 8px; }
     .btn-accent { background: #d4a387; }
     .btn-outline { background: transparent; border: 1.5px solid #7c8b76; color: #7c8b76; }
-    
-    /* شاشة المعاينة الحية للقطعة 3D */
-    .preview-stage { width: 100%; height: 170px; background: radial-gradient(circle, #fffdf9 0%, #efe9dc 100%); border: 1.5px solid #e2dacb; border-radius: 14px; margin: 8px 0 12px; position: relative; overflow: hidden; }
+    .preview-stage { width: 100%; height: 155px; background: radial-gradient(circle, #fffdf9 0%, #efe9dc 100%); border: 1.5px solid #e2dacb; border-radius: 14px; margin: 8px 0 12px; position: relative; overflow: hidden; }
     #preview3d { width: 100%; height: 100%; display: block; }
     .preview-badge { position: absolute; top: 8px; right: 10px; background: rgba(124,139,118,0.15); color: #5c6b56; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 12px; }
-
     .cats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 8px 0; }
-    .cat-btn { padding: 8px 4px; border: 1.5px solid #e2dacb; border-radius: 12px; background: #fff; cursor: pointer; font-size: 12px; font-weight: 700; color: #4a4238; transition: 0.2s; }
+    .cat-btn { padding: 8px 4px; border: 1.5px solid #e2dacb; border-radius: 12px; background: #fff; cursor: pointer; font-size: 12px; font-weight: 700; color: #4a4238; }
     .cat-btn span { display: block; font-size: 20px; margin-bottom: 2px; }
-    .cat-btn.active { border-color: #7c8b76; background: #eef2ec; transform: translateY(-2px); }
-    
+    .cat-btn.active { border-color: #7c8b76; background: #eef2ec; }
     .custom-panel { background: #f9f6ef; border: 1px dashed #d4a387; border-radius: 12px; padding: 12px; margin: 10px 0; text-align: right; }
     .opt-label { font-size: 12px; font-weight: 700; color: #6e6356; margin: 6px 0 4px; display: block; }
     .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
@@ -50,8 +44,7 @@
     .chip.selected { background: #7c8b76; color: #fff; border-color: #7c8b76; font-weight: 700; }
     .swatches { display: flex; gap: 8px; margin-bottom: 6px; }
     .swatch { width: 28px; height: 28px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1.5px #ccc; cursor: pointer; }
-    .swatch.selected { box-shadow: 0 0 0 2.5px #4a4238; transform: scale(1.12); }
-
+    .swatch.selected { box-shadow: 0 0 0 2.5px #4a4238; transform: scale(1.1); }
     .msg { background: #fff; border-right: 4px solid #d4a387; padding: 12px; border-radius: 10px; text-align: right; margin-bottom: 10px; border: 1px solid #e2dacb; }
     .msg-top { display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 4px; color: #7c8b76; }
     .msg-meta { font-size: 11.5px; color: #8c7f70; background: #f6f3eb; padding: 4px 8px; border-radius: 6px; margin-bottom: 6px; display: inline-block; }
@@ -62,19 +55,16 @@
 <div class="container">
   <h1>رسائل إلى 2027 💌</h1>
   <p class="sub" id="desc">اكتبي اسمكِ في لوحة البيت بالأسفل وسجلي بريدكِ الإلكتروني، لتستقبلي رسائل صديقاتكِ وتُفتح بعد سنة كاملة.</p>
-
   <div class="canvas-box" id="box3d">
     <div class="sign"><input type="text" id="houseName" placeholder="اكتبي اسم بيتكِ هنا..." maxlength="18" /></div>
     <canvas id="scene3d"></canvas>
     <div class="hint">👆 اسحبي بإصبعكِ لتدوير البيت 360°</div>
   </div>
-
   <div id="createBox" class="card">
     <p style="margin:0 0 8px; font-size:14px; font-weight:700;">سجّلي بريدكِ الإلكتروني لإنشاء رابط بيتكِ:</p>
     <input type="email" id="ownerEmail" class="field" placeholder="البريد الإلكتروني (example@email.com)" />
     <button class="btn" id="createBtn" onclick="createHouse()">اصنعي رابطي الخاص ✨</button>
   </div>
-
   <div id="viewBox" class="hidden">
     <div class="card">
       <div id="badge" style="font-weight:700; color:#7c8b76;">🔒 الرسائل مغلقة لمدة سنة</div>
@@ -87,88 +77,62 @@
       <p id="countTxt" style="margin:5px 0 10px; font-size:14px;">عدد الهدايا والأغراض حول البيت: 0</p>
       <button class="btn btn-outline" onclick="copyLink()">🔗 انسخي رابط بيتكِ لمشاركته</button>
     </div>
-
     <button class="btn btn-accent" id="toggleBtn" onclick="openDesigner()">🎁 صمّمي هديتكِ واتركي رسالة</button>
-
     <div id="formCard" class="card hidden" style="margin-top:12px;">
       <h3 style="margin:0 0 6px;">✨ صمّمي هديتكِ وشاهديها 3D</h3>
-      
-      <!-- شاشة المعاينة الحية للقطعة -->
       <div class="preview-stage" id="previewBox">
         <span class="preview-badge">معاينة حية 3D ✨</span>
         <canvas id="preview3d"></canvas>
       </div>
-
-      <div class="cats" id="catButtons">
+      <div class="cats">
         <button type="button" class="cat-btn active" onclick="selectCat('gift', this)"><span>🎁</span>هدية</button>
         <button type="button" class="cat-btn" onclick="selectCat('flower', this)"><span>🌷</span>وردة</button>
         <button type="button" class="cat-btn" onclick="selectCat('candle', this)"><span>🕯️</span>شمعة</button>
         <button type="button" class="cat-btn" onclick="selectCat('bear', this)"><span>🧸</span>دب</button>
         <button type="button" class="cat-btn" onclick="selectCat('home', this)"><span>🏠</span>أداة بيت</button>
       </div>
-
       <div class="custom-panel" id="customPanel"></div>
-
       <input type="text" id="sName" class="field" placeholder="اسمكِ أو لقبكِ" maxlength="25" />
       <input type="email" id="sEmail" class="field" placeholder="بريدكِ الإلكتروني" />
       <textarea id="sMsg" rows="3" placeholder="اكتبي رسالتكِ التي ستُفتح بعد سنة..."></textarea>
       <button class="btn" id="sendBtn" onclick="sendMsg()">وضع الهدية وقفل الرسالة 🔒</button>
     </div>
-
     <div id="msgsCard" class="card hidden" style="margin-top:12px;">
       <h3>🎉 انفتحت الكبسولة! هذه رسائلكِ وهداياكِ:</h3>
       <div id="msgsList"></div>
     </div>
-
     <div class="card" style="background:#f0ece1; margin-top:14px;">
       <p style="margin:0 0 6px; font-size:14px;">هل أعجبتكِ الفكرة؟</p>
       <a href="?" class="btn" style="display:block; text-decoration:none; background:#5c5346;">🏡 اصنعي بيتكِ الخاص مجاناً</a>
     </div>
   </div>
 </div>
-
 <script>
   const configs = {
-    gift: {
-      title: '🎁 هدية مغلفة',
-      fields: [
-        { key: 'shape', label: 'شكل البوكس:', type: 'chips', opts: ['مربع كلاسيك', 'دائري أنيق', 'مستطيل طويل'] },
-        { key: 'color', label: 'لون البوكس:', type: 'colors', opts: ['#e8a598', '#a3b899', '#f2d0a9', '#b8bedd', '#ffffff'] },
-        { key: 'ribbon', label: 'لون الشريطة:', type: 'colors', opts: ['#c94c4c', '#d4a373', '#5c5346', '#e07a5f', '#ffd166'] }
-      ]
-    },
-    flower: {
-      title: '🌷 باقة ورد',
-      fields: [
-        { key: 'variety', label: 'نوع الورد:', type: 'chips', opts: ['توليب', 'جوري', 'لافندر'] },
-        { key: 'color', label: 'لون الورد:', type: 'colors', opts: ['#f28482', '#e63946', '#9d4edd', '#ffd166', '#fff1e6'] }
-      ]
-    },
-    candle: {
-      title: '🕯️ شمعة معطرة',
-      fields: [
-        { key: 'color', label: 'لون الشمعة:', type: 'colors', opts: ['#fff8e7', '#f4acb7', '#cdb4db', '#b7e4c7', '#e5989b'] },
-        { key: 'scent', label: 'رائحة الشمعة:', type: 'chips', opts: ['فانيليا دافئة', 'عود ومسك', 'لافندر هادئ', 'فراولة وتوت'] }
-      ]
-    },
-    bear: {
-      title: '🧸 دب لطيف',
-      fields: [
-        { key: 'color', label: 'لون الدب:', type: 'colors', opts: ['#9c6644', '#ede0d4', '#f4acb7', '#ddb892', '#ffffff'] },
-        { key: 'ribbon', label: 'لون الفيونكة:', type: 'colors', opts: ['#e63946', '#d4a373', '#7c8b76', '#ffafcc'] }
-      ]
-    },
-    home: {
-      title: '🏠 أداة بيت كتكوتة',
-      fields: [
-        { key: 'item', label: 'اختاري القطعة:', type: 'chips', opts: ['كوب قهوة دافئ ☕', 'أصيص زرع صغير 🪴', 'وسادة مخملية 🛋️', 'فانوس حديقة 🏮'] },
-        { key: 'color', label: 'لون القطعة:', type: 'colors', opts: ['#d4a387', '#7c8b76', '#f2cc8f', '#cdb4db', '#ffffff'] }
-      ]
-    }
+    gift: { title: '🎁 هدية مغلفة', fields: [
+      { key: 'shape', label: 'شكل البوكس:', type: 'chips', opts: ['مربع كلاسيك', 'دائري أنيق', 'مستطيل طويل'] },
+      { key: 'color', label: 'لون البوكس:', type: 'colors', opts: ['#e8a598', '#a3b899', '#f2d0a9', '#b8bedd', '#ffffff'] },
+      { key: 'ribbon', label: 'لون الشريطة:', type: 'colors', opts: ['#c94c4c', '#d4a373', '#5c5346', '#e07a5f', '#ffd166'] }
+    ]},
+    flower: { title: '🌷 باقة ورد', fields: [
+      { key: 'variety', label: 'نوع الورد:', type: 'chips', opts: ['توليب', 'جوري', 'لافندر'] },
+      { key: 'color', label: 'لون الورد:', type: 'colors', opts: ['#f28482', '#e63946', '#9d4edd', '#ffd166', '#fff1e6'] }
+    ]},
+    candle: { title: '🕯️ شمعة معطرة', fields: [
+      { key: 'color', label: 'لون الشمعة:', type: 'colors', opts: ['#fff8e7', '#f4acb7', '#cdb4db', '#b7e4c7', '#e5989b'] },
+      { key: 'scent', label: 'رائحة الشمعة:', type: 'chips', opts: ['فانيليا دافئة', 'عود ومسك', 'لافندر هادئ', 'فراولة وتوت'] }
+    ]},
+    bear: { title: '🧸 دب لطيف', fields: [
+      { key: 'color', label: 'لون الدب:', type: 'colors', opts: ['#9c6644', '#ede0d4', '#f4acb7', '#ddb892', '#ffffff'] },
+      { key: 'ribbon', label: 'لون الفيونكة:', type: 'colors', opts: ['#e63946', '#d4a373', '#7c8b76', '#ffafcc'] }
+    ]},
+    home: { title: '🏠 أداة بيت كتكوتة', fields: [
+      { key: 'item', label: 'اختاري القطعة:', type: 'chips', opts: ['كوب قهوة دافئ ☕', 'أصيص زرع صغير 🪴', 'وسادة مخملية 🛋️', 'فانوس حديقة 🏮'] },
+      { key: 'color', label: 'لون القطعة:', type: 'colors', opts: ['#d4a387', '#7c8b76', '#f2cc8f', '#cdb4db', '#ffffff'] }
+    ]}
   };
 
-  let currentCat = 'gift';
-  let currentSelection = {};
+  let currentCat = 'gift', currentSelection = {}, designerOpen = false;
 
   function build3DItem(metaInput) {
     let m = typeof metaInput === 'object' ? metaInput : { cat: 'gift', color: '#e8a598', ribbon: '#c94c4c' };
@@ -178,96 +142,58 @@
     const ribMat = new THREE.MeshStandardMaterial({ color: m.ribbon || '#c94c4c', roughness: 0.4 });
 
     if (m.cat === 'flower') {
-      const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.1, 0.2, 16), new THREE.MeshStandardMaterial({ color: 0xc97b63 }));
-      pot.position.y = 0.1; g.add(pot);
+      const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.1, 0.2, 12), new THREE.MeshStandardMaterial({ color: 0xc97b63 })); pot.position.y = 0.1; g.add(pot);
       const stemMat = new THREE.MeshStandardMaterial({ color: 0x588157 });
-      if (m.variety === 'لافندر') {
-        [[-0.04, 0], [0.04, 0.02], [0, -0.04]].forEach(([ox, oz]) => {
-          const s = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.35), stemMat); s.position.set(ox, 0.28, oz);
-          const f = new THREE.Mesh(new THREE.ConeGeometry(0.045, 0.18, 10), mainMat); f.position.set(ox, 0.44, oz);
-          g.add(s, f);
-        });
-      } else if (m.variety === 'جوري') {
-        [[-0.05, 0.03], [0.05, 0.03], [0, -0.05]].forEach(([ox, oz]) => {
-          const s = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.28), stemMat); s.position.set(ox, 0.24, oz);
-          const rose = new THREE.Mesh(new THREE.DodecahedronGeometry(0.08, 1), mainMat); rose.position.set(ox, 0.38, oz);
-          g.add(s, rose);
-        });
-      } else {
-        [[-0.05, 0.02], [0.05, -0.02], [0, 0.04]].forEach(([ox, oz]) => {
-          const s = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.3), stemMat); s.position.set(ox, 0.25, oz);
-          const tulip = new THREE.Mesh(new THREE.SphereGeometry(0.065, 12, 12), mainMat); tulip.scale.set(0.85, 1.35, 0.85); tulip.position.set(ox, 0.4, oz);
-          g.add(s, tulip);
-        });
-      }
+      const offsets = [[-0.04, 0], [0.04, 0.03], [0, -0.04]];
+      offsets.forEach(([ox, oz]) => {
+        const s = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.32, 6), stemMat); s.position.set(ox, 0.25, oz);
+        const fGeo = m.variety === 'لافندر' ? new THREE.ConeGeometry(0.045, 0.16, 8) : m.variety === 'جوري' ? new THREE.DodecahedronGeometry(0.075, 0) : new THREE.SphereGeometry(0.065, 10, 10);
+        const f = new THREE.Mesh(fGeo, mainMat); f.position.set(ox, 0.4, oz);
+        g.add(s, f);
+      });
     } else if (m.cat === 'candle') {
-      const plate = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.15, 0.03, 18), new THREE.MeshStandardMaterial({ color: 0xe2dacb }));
-      plate.position.y = 0.015;
-      const body = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.32, 20), mainMat);
-      body.position.y = 0.18;
-      const wick = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.04), new THREE.MeshBasicMaterial({ color: 0x333333 }));
-      wick.position.y = 0.35;
-      const flame = new THREE.Mesh(new THREE.SphereGeometry(0.038, 10, 10), new THREE.MeshBasicMaterial({ color: 0xffb703 }));
-      flame.scale.set(0.8, 1.4, 0.8); flame.position.y = 0.39;
-      g.add(plate, body, wick, flame);
+      const body = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.32, 14), mainMat); body.position.y = 0.16;
+      const flame = new THREE.Mesh(new THREE.SphereGeometry(0.038, 8, 8), new THREE.MeshBasicMaterial({ color: 0xffb703 })); flame.position.y = 0.36;
+      g.add(body, flame);
     } else if (m.cat === 'bear') {
-      const body = new THREE.Mesh(new THREE.SphereGeometry(0.17, 16, 16), mainMat); body.position.y = 0.17;
-      const head = new THREE.Mesh(new THREE.SphereGeometry(0.13, 16, 16), mainMat); head.position.y = 0.38;
-      const ear1 = new THREE.Mesh(new THREE.SphereGeometry(0.048, 10, 10), mainMat); ear1.position.set(-0.1, 0.48, 0);
-      const ear2 = new THREE.Mesh(new THREE.SphereGeometry(0.048, 10, 10), mainMat); ear2.position.set(0.1, 0.48, 0);
-      const bow = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.05, 0.04), ribMat); bow.position.set(0, 0.27, 0.13);
-      const arm1 = new THREE.Mesh(new THREE.SphereGeometry(0.055, 10, 10), mainMat); arm1.position.set(-0.17, 0.2, 0.05);
-      const arm2 = new THREE.Mesh(new THREE.SphereGeometry(0.055, 10, 10), mainMat); arm2.position.set(0.17, 0.2, 0.05);
-      g.add(body, head, ear1, ear2, bow, arm1, arm2);
+      const body = new THREE.Mesh(new THREE.SphereGeometry(0.16, 12, 12), mainMat); body.position.y = 0.16;
+      const head = new THREE.Mesh(new THREE.SphereGeometry(0.12, 12, 12), mainMat); head.position.y = 0.36;
+      const e1 = new THREE.Mesh(new THREE.SphereGeometry(0.045, 8, 8), mainMat); e1.position.set(-0.09, 0.46, 0);
+      const e2 = new THREE.Mesh(new THREE.SphereGeometry(0.045, 8, 8), mainMat); e2.position.set(0.09, 0.46, 0);
+      const bow = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.045, 0.04), ribMat); bow.position.set(0, 0.26, 0.12);
+      g.add(body, head, e1, e2, bow);
     } else if (m.cat === 'home') {
       if (m.item && m.item.includes('كوب')) {
-        const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.11, 0.22, 18), mainMat); cup.position.y = 0.11;
-        const handle = new THREE.Mesh(new THREE.TorusGeometry(0.06, 0.018, 8, 16), mainMat); handle.position.set(0.13, 0.11, 0);
-        const coffee = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.02, 16), new THREE.MeshStandardMaterial({ color: 0x5c3a21 })); coffee.position.y = 0.21;
-        g.add(cup, handle, coffee);
+        const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.11, 0.22, 14), mainMat); cup.position.y = 0.11;
+        const hdl = new THREE.Mesh(new THREE.TorusGeometry(0.055, 0.016, 6, 12), mainMat); hdl.position.set(0.13, 0.11, 0);
+        g.add(cup, hdl);
       } else if (m.item && m.item.includes('وسادة')) {
-        const pillow = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.24, 0.12), mainMat); pillow.position.y = 0.14; pillow.rotation.x = -0.2;
-        g.add(pillow);
+        const pil = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.22, 0.11), mainMat); pil.position.y = 0.13; g.add(pil);
       } else if (m.item && m.item.includes('فانوس')) {
-        const base = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.15, 0.05, 8), mainMat); base.position.y = 0.025;
-        const glass = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.24, 8), new THREE.MeshStandardMaterial({ color: 0xffe699, emissive: 0xffcc4d, emissiveIntensity: 0.6 })); glass.position.y = 0.17;
-        const cap = new THREE.Mesh(new THREE.ConeGeometry(0.15, 0.12, 8), mainMat); cap.position.y = 0.34;
-        g.add(base, glass, cap);
+        const gls = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.24, 8), new THREE.MeshStandardMaterial({ color: 0xffe699, emissive: 0xffcc4d, emissiveIntensity: 0.6 })); gls.position.y = 0.14;
+        const cap = new THREE.Mesh(new THREE.ConeGeometry(0.15, 0.12, 8), mainMat); cap.position.y = 0.31;
+        g.add(gls, cap);
       } else {
-        const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.1, 0.18, 16), mainMat); pot.position.y = 0.09;
-        const plant = new THREE.Mesh(new THREE.DodecahedronGeometry(0.14, 1), new THREE.MeshStandardMaterial({ color: 0x6c8a64 })); plant.position.y = 0.25;
-        g.add(pot, plant);
+        const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.1, 0.18, 12), mainMat); pot.position.y = 0.09;
+        const plt = new THREE.Mesh(new THREE.DodecahedronGeometry(0.13, 0), new THREE.MeshStandardMaterial({ color: 0x6c8a64 })); plt.position.y = 0.24;
+        g.add(pot, plt);
       }
     } else {
-      if (m.shape === 'دائري أنيق') {
-        const boxMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.26, 24), mainMat); boxMesh.position.y = 0.13;
-        const rib1 = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.27, 0.05), ribMat); rib1.position.y = 0.13;
-        const rib2 = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.27, 0.38), ribMat); rib2.position.y = 0.13;
-        g.add(boxMesh, rib1, rib2);
-      } else if (m.shape === 'مستطيل طويل') {
-        const boxMesh = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.2, 0.24), mainMat); boxMesh.position.y = 0.1;
-        const rib1 = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.21, 0.05), ribMat); rib1.position.y = 0.1;
-        const rib2 = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.21, 0.26), ribMat); rib2.position.y = 0.1;
-        g.add(boxMesh, rib1, rib2);
-      } else {
-        const boxMesh = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.28, 0.28), mainMat); boxMesh.position.y = 0.14;
-        const rib1 = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.29, 0.05), ribMat); rib1.position.y = 0.14;
-        const rib2 = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.29, 0.3), ribMat); rib2.position.y = 0.14;
-        g.add(boxMesh, rib1, rib2);
-      }
-      const bow = new THREE.Mesh(new THREE.TorusKnotGeometry(0.055, 0.016, 32, 8), ribMat);
-      bow.position.y = m.shape === 'مستطيل طويل' ? 0.23 : 0.3;
-      g.add(bow);
+      const geo = m.shape === 'دائري أنيق' ? new THREE.CylinderGeometry(0.17, 0.17, 0.25, 16) :
+                  m.shape === 'مستطيل طويل' ? new THREE.BoxGeometry(0.36, 0.2, 0.22) : new THREE.BoxGeometry(0.26, 0.26, 0.26);
+      const bx = new THREE.Mesh(geo, mainMat); bx.position.y = 0.13;
+      const r1 = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.27, 0.045), ribMat); r1.position.y = 0.13;
+      const r2 = new THREE.Mesh(new THREE.BoxGeometry(0.045, 0.27, 0.32), ribMat); r2.position.y = 0.13;
+      g.add(bx, r1, r2);
     }
     return g;
   }
 
-  const pBox = document.getElementById('previewBox');
-  const pScene = new THREE.Scene();
-  const pCamera = new THREE.PerspectiveCamera(40, 2, 0.1, 50);
-  pCamera.position.set(0, 0.65, 1.35);
-  pCamera.lookAt(0, 0.2, 0);
+  const pBox = document.getElementById('previewBox'), pScene = new THREE.Scene();
+  const pCamera = new THREE.PerspectiveCamera(40, 2, 0.1, 20);
+  pCamera.position.set(0, 0.65, 1.35); pCamera.lookAt(0, 0.2, 0);
   const pRenderer = new THREE.WebGLRenderer({ canvas: document.getElementById('preview3d'), antialias: true, alpha: true });
+  pRenderer.setPixelRatio(1);
   pScene.add(new THREE.AmbientLight(0xffffff, 0.9));
   const pLight = new THREE.DirectionalLight(0xfff5e4, 0.8); pLight.position.set(2, 4, 3); pScene.add(pLight);
   const pHolder = new THREE.Group(); pScene.add(pHolder);
@@ -282,7 +208,8 @@
   function openDesigner() {
     const card = document.getElementById('formCard');
     card.classList.toggle('hidden');
-    if (!card.classList.contains('hidden')) {
+    designerOpen = !card.classList.contains('hidden');
+    if (designerOpen) {
       pCamera.aspect = pBox.clientWidth / pBox.clientHeight;
       pCamera.updateProjectionMatrix();
       pRenderer.setSize(pBox.clientWidth, pBox.clientHeight);
@@ -300,31 +227,20 @@
   function renderCustomPanel() {
     const cfg = configs[currentCat];
     currentSelection = { cat: currentCat, title: cfg.title };
-    const panel = document.getElementById('customPanel');
-    panel.innerHTML = '';
-
+    const panel = document.getElementById('customPanel'); panel.innerHTML = '';
     cfg.fields.forEach(f => {
       const lbl = document.createElement('span'); lbl.className = 'opt-label'; lbl.innerText = f.label; panel.appendChild(lbl);
       const wrap = document.createElement('div'); wrap.className = f.type === 'chips' ? 'chips' : 'swatches';
-
       f.opts.forEach((opt, idx) => {
         const item = document.createElement('div');
         if (f.type === 'chips') {
-          item.className = 'chip' + (idx === 0 ? ' selected' : '');
-          item.innerText = opt;
+          item.className = 'chip' + (idx === 0 ? ' selected' : ''); item.innerText = opt;
           if (idx === 0) currentSelection[f.key] = opt;
-          item.onclick = () => {
-            wrap.querySelectorAll('.chip').forEach(c => c.classList.remove('selected'));
-            item.classList.add('selected'); currentSelection[f.key] = opt; updateLivePreview();
-          };
+          item.onclick = () => { wrap.querySelectorAll('.chip').forEach(c => c.classList.remove('selected')); item.classList.add('selected'); currentSelection[f.key] = opt; updateLivePreview(); };
         } else {
-          item.className = 'swatch' + (idx === 0 ? ' selected' : '');
-          item.style.backgroundColor = opt;
+          item.className = 'swatch' + (idx === 0 ? ' selected' : ''); item.style.backgroundColor = opt;
           if (idx === 0) currentSelection[f.key] = opt;
-          item.onclick = () => {
-            wrap.querySelectorAll('.swatch').forEach(s => s.classList.remove('selected'));
-            item.classList.add('selected'); currentSelection[f.key] = opt; updateLivePreview();
-          };
+          item.onclick = () => { wrap.querySelectorAll('.swatch').forEach(s => s.classList.remove('selected')); item.classList.add('selected'); currentSelection[f.key] = opt; updateLivePreview(); };
         }
         wrap.appendChild(item);
       });
@@ -334,44 +250,45 @@
   }
   renderCustomPanel();
 
-  const box = document.getElementById('box3d');
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(45, box.clientWidth / box.clientHeight, 0.1, 100);
+  const box = document.getElementById('box3d'), scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(45, box.clientWidth / box.clientHeight, 0.1, 50);
   camera.position.set(0, 3.2, 6.8);
   const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('scene3d'), antialias: true, alpha: true });
   renderer.setSize(box.clientWidth, box.clientHeight);
-  renderer.setPixelRatio(window.devicePixelRatio);
+  renderer.setPixelRatio(1);
 
   scene.add(new THREE.AmbientLight(0xfff9f0, 0.85));
   const light = new THREE.DirectionalLight(0xfff2dc, 0.8); light.position.set(5, 8, 6); scene.add(light);
 
   const controls = new THREE.OrbitControls(camera, renderer.domElement);
   controls.enableDamping = true; controls.enablePan = false;
-  controls.minDistance = 4.5; controls.maxDistance = 10;
-  controls.maxPolarAngle = Math.PI / 2.05;
-  controls.autoRotate = true; controls.autoRotateSpeed = 1.1;
+  controls.minDistance = 4.5; controls.maxDistance = 10; controls.maxPolarAngle = Math.PI / 2.05;
+  controls.autoRotate = true; controls.autoRotateSpeed = 1.0;
 
   const house = new THREE.Group(); scene.add(house);
-  const ground = new THREE.Mesh(new THREE.CylinderGeometry(3.2, 3.2, 0.25, 36), new THREE.MeshStandardMaterial({ color: 0xa3b899 })); ground.position.y = -0.12; house.add(ground);
+  const ground = new THREE.Mesh(new THREE.CylinderGeometry(3.2, 3.2, 0.25, 24), new THREE.MeshStandardMaterial({ color: 0xa3b899 })); ground.position.y = -0.12; house.add(ground);
   const walls = new THREE.Mesh(new THREE.BoxGeometry(2.4, 1.8, 2.0), new THREE.MeshStandardMaterial({ color: 0xf7efe1 })); walls.position.y = 0.9; house.add(walls);
   const roof = new THREE.Mesh(new THREE.ConeGeometry(2.05, 1.25, 4), new THREE.MeshStandardMaterial({ color: 0xc97b63 })); roof.position.y = 2.4; roof.rotation.y = Math.PI / 4; house.add(roof);
   const chimney = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.8, 0.35), new THREE.MeshStandardMaterial({ color: 0x9e6350 })); chimney.position.set(0.65, 2.5, -0.35); house.add(chimney);
   const door = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.95, 0.08), new THREE.MeshStandardMaterial({ color: 0x8c6239 })); door.position.set(0, 0.48, 1.01); house.add(door);
 
   const winMat = new THREE.MeshStandardMaterial({ color: 0xffe699, emissive: 0xffcc4d, emissiveIntensity: 0.45 });
-  [[-0.7, 1.1, 1.01], [0.7, 1.1, 1.01]].forEach(p => { const w = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.45, 0.08), winMat); w.position.set(...p); house.add(w); });
-  [[1.21, 1.0, 0], [-1.21, 1.0, 0]].forEach(p => { const w = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.45, 0.45), winMat); w.position.set(...p); house.add(w); });
+  const frontWins = [[-0.7, 1.1, 1.01], [0.7, 1.1, 1.01]];
+  frontWins.forEach(p => { const w = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.45, 0.08), winMat); w.position.set(...p); house.add(w); });
+  const sideWins = [[1.21, 1.0, 0], [-1.21, 1.0, 0]];
+  sideWins.forEach(p => { const w = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.45, 0.45), winMat); w.position.set(...p); house.add(w); });
 
-  [[-1.8, 0.9], [1.8, -0.7]].forEach(([x, z]) => {
-    const t = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.1, 0.4), new THREE.MeshStandardMaterial({ color: 0x6e4f32 })); t.position.set(x, 0.2, z);
-    const l = new THREE.Mesh(new THREE.ConeGeometry(0.42, 0.95, 12), new THREE.MeshStandardMaterial({ color: 0x6c8a64 })); l.position.set(x, 0.75, z);
+  const treePos = [[-1.8, 0.9], [1.8, -0.7]];
+  treePos.forEach(([x, z]) => {
+    const t = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.1, 0.4, 8), new THREE.MeshStandardMaterial({ color: 0x6e4f32 })); t.position.set(x, 0.2, z);
+    const l = new THREE.Mesh(new THREE.ConeGeometry(0.42, 0.95, 10), new THREE.MeshStandardMaterial({ color: 0x6c8a64 })); l.position.set(x, 0.75, z);
     house.add(t, l);
   });
 
   const itemsGroup = new THREE.Group(); house.add(itemsGroup);
   function drawAll3DItems(metaList) {
     while (itemsGroup.children.length) itemsGroup.remove(itemsGroup.children);
-    const list = metaList.slice(0, 24);
+    const list = metaList.slice(0, 20);
     list.forEach((metaStr, i) => {
       const obj = build3DItem(metaStr);
       const a = (i / Math.max(list.length, 6)) * Math.PI * 2, r = 1.68 + (i % 3) * 0.35;
@@ -384,8 +301,7 @@
     requestAnimationFrame(loop);
     controls.update();
     renderer.render(scene, camera);
-    pHolder.rotation.y += 0.025;
-    pRenderer.render(pScene, pCamera);
+    if (designerOpen) { pHolder.rotation.y += 0.025; pRenderer.render(pScene, pCamera); }
   })();
 
   const db = window.supabase.createClient('https://' + 'jrjaunebpnipjumiqfkc' + '.supabase.co', 'sb_publishable_ceGsaUqC4z7rVFzYiNmmHA_o9oshPXu');
@@ -418,7 +334,7 @@
     document.getElementById('desc').innerText = 'صمّمي هدية واتركي رسالة ذكرى في "' + h.owner_name + '" لتُفتح بعد سنة كاملة.';
 
     const { data: iconsData } = await db.rpc('get_house_icons', { target_house_id: id });
-    const iconsArr = iconsData || [];
+    const iconsArr = Array.isArray(iconsData) ? iconsData : [];
     document.getElementById('countTxt').innerText = 'عدد الهدايا والأغراض حول البيت: ' + iconsArr.length;
     drawAll3DItems(iconsArr);
 
@@ -454,6 +370,7 @@
     alert('تم وضع هديتكِ المخصصة وقفل رسالتكِ لمدة سنة بنجاح! 🎁🔒');
     ['sName', 'sEmail', 'sMsg'].forEach(x => document.getElementById(x).value = '');
     document.getElementById('formCard').classList.add('hidden');
+    designerOpen = false;
     loadHouse(houseId);
   }
 
