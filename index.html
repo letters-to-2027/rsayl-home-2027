@@ -3,248 +3,244 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>رسائل إلى 2027 | كبسولة البيت</title>
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com" rel="stylesheet">
-  <script src="https://unpkg.com"></script>
+  <title>رسائل إلى 2027 | البيت 3D</title>
+  <script>
+    const addScript = (u) => document.write('<scr'+'ipt src="https://' + u + '"><\/scr'+'ipt>');
+    addScript('cdn.jsdelivr.net/npm/@supabase/supabase-js@2');
+    addScript('cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js');
+    addScript('cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js');
+  </script>
+  
+  
+  
+  
   <style>
-    :root {
-      --bg: #f6f3eb;
-      --card: #fffdf9;
-      --primary: #7c8b76;
-      --accent: #d4a387;
-      --text: #4a4238;
-      --border: #e2dacb;
-    }
     * { box-sizing: border-box; font-family: 'Tajawal', sans-serif; }
-    body {
-      margin: 0;
-      background-color: #f6f3eb;
-      color: #4a4238;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      min-height: 100vh;
-      padding: 20px;
-    }
-    .container { width: 100%; max-width: 460px; text-align: center; }
-    .header-text h1 { margin: 5px 0; font-size: 26px; color: var(--text); }
-    .header-text p { margin: 0 0 15px; font-size: 14px; color: #6e6356; line-height: 1.6; }
-
-    .house-wrapper {
-      position: relative;
-      width: 100%;
-      max-width: 380px;
-      margin: 0 auto 20px;
-      border-radius: 18px;
-      overflow: hidden;
-      box-shadow: 0 12px 28px rgba(74, 66, 56, 0.1);
-    }
-    .house-wrapper img { width: 100%; display: block; }
-
-    .house-sign-box {
-      position: absolute;
-      top: 13.5%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 36%;
-      height: 7%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .house-sign-input {
-      width: 100%;
-      height: 100%;
-      background: transparent;
-      border: 1.5px dashed rgba(92, 83, 70, 0.45);
-      border-radius: 50px;
-      text-align: center;
-      font-family: 'Amiri', serif;
-      font-size: clamp(13px, 3.8vw, 18px);
-      font-weight: 700;
-      color: #5c5346;
-      outline: none;
-      padding: 0 6px;
-      transition: 0.2s;
-    }
-    .house-sign-input::placeholder {
-      color: rgba(92, 83, 70, 0.65);
-      font-family: 'Tajawal', sans-serif;
-      font-size: clamp(10px, 2.8vw, 13px);
-      font-weight: 500;
-    }
-    .house-sign-input:focus {
-      background: rgba(255, 253, 249, 0.6);
-      border-style: solid;
-      border-color: var(--primary);
-    }
-    .house-sign-input[readonly] {
-      border: none;
-      background: transparent;
-      pointer-events: none;
-      font-size: clamp(15px, 4.3vw, 21px);
-    }
-
-    .decorations-layer {
-      position: absolute;
-      top: 28%; left: 12%; right: 12%; bottom: 8%;
-      display: flex; flex-wrap: wrap; align-content: flex-start;
-      justify-content: center; gap: 10px; pointer-events: none;
-    }
-    .deco-item { font-size: 26px; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.15)); animation: popIn 0.4s ease; }
-    @keyframes popIn { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
-
-    .card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 16px; padding: 20px; margin-bottom: 16px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
-    }
-    .countdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 15px 0; }
-    .time-box { background: var(--bg); padding: 10px 5px; border-radius: 10px; border: 1px solid var(--border); }
-    .time-box span { display: block; font-size: 20px; font-weight: 700; color: var(--primary); }
-    .time-box small { font-size: 12px; color: #7a7063; }
-
-    .form-input, textarea {
-      width: 100%; padding: 12px; margin: 7px 0;
-      border: 1px solid var(--border); border-radius: 10px;
-      background: #fff; font-size: 15px; outline: none;
-    }
-    .form-input:focus, textarea:focus { border-color: var(--primary); }
-
-    .btn {
-      width: 100%; padding: 14px; border: none; border-radius: 12px;
-      background: var(--primary); color: #fff; font-size: 16px;
-      font-weight: 700; cursor: pointer; margin-top: 8px; transition: 0.2s;
-    }
-    .btn:hover { opacity: 0.92; }
-    .btn-secondary { background: var(--accent); margin-top: 10px; }
-    .btn-outline { background: transparent; border: 1.5px solid var(--primary); color: var(--primary); }
-
-    .icon-picker { display: flex; justify-content: center; gap: 10px; margin: 10px 0; }
-    .icon-option {
-      font-size: 24px; padding: 8px 12px; border: 2px solid var(--border);
-      border-radius: 12px; cursor: pointer; background: #fff; transition: 0.2s;
-    }
-    .icon-option.selected { border-color: var(--primary); background: #eef2ec; transform: scale(1.08); }
-
-    .msg-card {
-      background: #fff; border-right: 4px solid var(--accent); padding: 14px;
-      border-radius: 10px; text-align: right; margin-bottom: 12px; border: 1px solid var(--border);
-    }
-    .msg-header { display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 6px; color: var(--primary); }
-    .hidden { display: none; }
+    body { margin: 0; background: #f6f3eb; color: #4a4238; display: flex; flex-direction: column; align-items: center; min-height: 100vh; padding: 16px; }
+    .container { width: 100%; max-width: 440px; text-align: center; }
+    h1 { margin: 4px 0; font-size: 25px; }
+    .sub { margin: 0 0 12px; font-size: 13.5px; color: #6e6356; line-height: 1.5; }
+    .canvas-box { position: relative; width: 100%; height: 340px; margin: 0 auto 16px; border-radius: 20px; overflow: hidden; background: linear-gradient(180deg, #e8efe6 0%, #f3ede0 100%); box-shadow: 0 10px 25px rgba(74,66,56,0.1); border: 1px solid #e2dacb; touch-action: none; }
+    #scene3d { width: 100%; height: 100%; display: block; cursor: grab; }
+    .sign { position: absolute; top: 14px; left: 50%; transform: translateX(-50%); background: rgba(255,253,249,0.94); border: 1.5px solid #d4a387; padding: 6px 18px; border-radius: 50px; z-index: 10; min-width: 180px; }
+    .sign input { border: none; background: transparent; text-align: center; font-family: 'Amiri', serif; font-size: 18px; font-weight: 700; color: #4a4238; outline: none; width: 100%; }
+    .sign input::placeholder { font-family: 'Tajawal', sans-serif; font-size: 13px; color: #8c7f70; }
+    .hint { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); background: rgba(74,66,56,0.65); color: #fff; font-size: 11px; padding: 4px 12px; border-radius: 20px; pointer-events: none; }
+    .card { background: #fffdf9; border: 1px solid #e2dacb; border-radius: 16px; padding: 18px; margin-bottom: 14px; }
+    .timer { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 12px 0; }
+    .t-box { background: #f6f3eb; padding: 10px 4px; border-radius: 10px; border: 1px solid #e2dacb; }
+    .t-box span { display: block; font-size: 19px; font-weight: 700; color: #7c8b76; }
+    .t-box small { font-size: 11px; color: #7a7063; }
+    input.field, textarea { width: 100%; padding: 12px; margin: 6px 0; border: 1px solid #e2dacb; border-radius: 10px; background: #fff; font-size: 14px; outline: none; }
+    .btn { width: 100%; padding: 13px; border: none; border-radius: 12px; background: #7c8b76; color: #fff; font-size: 15px; font-weight: 700; cursor: pointer; margin-top: 8px; }
+    .btn-accent { background: #d4a387; }
+    .btn-outline { background: transparent; border: 1.5px solid #7c8b76; color: #7c8b76; }
+    .icons { display: flex; justify-content: center; gap: 8px; margin: 10px 0; }
+    .ico { font-size: 22px; padding: 8px 11px; border: 2px solid #e2dacb; border-radius: 12px; cursor: pointer; background: #fff; }
+    .ico.active { border-color: #7c8b76; background: #eef2ec; transform: scale(1.08); }
+    .msg { background: #fff; border-right: 4px solid #d4a387; padding: 12px; border-radius: 10px; text-align: right; margin-bottom: 10px; border: 1px solid #e2dacb; }
+    .msg-top { display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 5px; color: #7c8b76; }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
-
 <div class="container">
-  <div class="header-text" id="top-header">
-    <h1>رسائل إلى 2027 💌</h1>
-    <p id="header-desc">اكتبي اسمكِ داخل لوحة البيت بالأسفل وسجلي بريدكِ الإلكتروني، لتستقبلي رسائل صديقاتكِ وتُفتح بعد سنة كاملة.</p>
+  <h1>رسائل إلى 2027 💌</h1>
+  <p class="sub" id="desc">اكتبي اسمكِ في لوحة البيت بالأسفل وسجلي بريدكِ الإلكتروني، لتستقبلي رسائل صديقاتكِ وتُفتح بعد سنة كاملة.</p>
+
+  <div class="canvas-box" id="box3d">
+    <div class="sign"><input type="text" id="houseName" placeholder="اكتبي اسم بيتكِ هنا..." maxlength="18" /></div>
+    <canvas id="scene3d"></canvas>
+    <div class="hint">👆 اسحبي بإصبعكِ لتدوير البيت 360°</div>
   </div>
 
-  <div class="house-wrapper">
-    <img src="IMG_0848.jpeg" alt="البيت" />
-    <div class="house-sign-box">
-      <input type="text" id="house-sign-input" class="house-sign-input" placeholder="اكتبي اسمكِ هنا..." maxlength="18" />
-    </div>
-    <div class="decorations-layer" id="decorations-layer"></div>
+  <div id="createBox" class="card">
+    <p style="margin:0 0 8px; font-size:14px; font-weight:700;">سجّلي بريدكِ الإلكتروني لإنشاء رابط بيتكِ:</p>
+    <input type="email" id="ownerEmail" class="field" placeholder="البريد الإلكتروني (example@email.com)" />
+    <button class="btn" id="createBtn" onclick="createHouse()">اصنعي رابطي الخاص ✨</button>
   </div>
 
-  <div id="create-controls" class="card hidden">
-    <p style="margin: 0 0 8px; font-size: 14px; font-weight: 500;">سجّلي بريدكِ الإلكتروني لحفظ رابط بيتكِ:</p>
-    <input type="email" id="owner-email-input" class="form-input" placeholder="البريد الإلكتروني (example@email.com)" required />
-    <button class="btn" onclick="createHouse()">اصنعي رابطي الخاص ✨</button>
-  </div>
-
-  <div id="house-controls" class="hidden">
+  <div id="viewBox" class="hidden">
     <div class="card">
-      <div id="status-badge" style="font-weight: 700; color: var(--primary);">🔒 الرسائل مغلقة لمدة سنة</div>
-      <div class="countdown" id="countdown-box">
-        <div class="time-box"><span id="days">0</span><small>يوم</small></div>
-        <div class="time-box"><span id="hours">0</span><small>ساعة</small></div>
-        <div class="time-box"><span id="minutes">0</span><small>دقيقة</small></div>
-        <div class="time-box"><span id="seconds">0</span><small>ثانية</small></div>
+      <div id="badge" style="font-weight:700; color:#7c8b76;">🔒 الرسائل مغلقة لمدة سنة</div>
+      <div class="timer" id="timerGrid">
+        <div class="t-box"><span id="d">365</span><small>يوم</small></div>
+        <div class="t-box"><span id="h">0</span><small>ساعة</small></div>
+        <div class="t-box"><span id="m">0</span><small>دقيقة</small></div>
+        <div class="t-box"><span id="s">0</span><small>ثانية</small></div>
       </div>
-      <p id="msg-counter-text" style="margin: 5px 0 10px; font-size: 14px;">عدد الرسائل المحفوظة: 0</p>
-      <button class="btn btn-outline" onclick="copyShareLink()">🔗 انسخي رابط البيت لمشاركته</button>
+      <p id="countTxt" style="margin:5px 0 10px; font-size:14px;">عدد الهدايا والرسائل حول البيت: 0</p>
+      <button class="btn btn-outline" onclick="copyLink()">🔗 انسخي رابط بيتكِ لمشاركته</button>
     </div>
 
-    <div id="send-form-card" class="card">
-      <h3>💌 اتركي رسالة للذكرى</h3>
-      <p style="font-size: 13px; color: #7a7063;">سجّلي اسمكِ وبريدكِ الإلكتروني واختاري رمزاً، ولن تُفتح رسالتكِ إلا بعد سنة!</p>
-      <div class="icon-picker" id="icon-picker">
-        <div class="icon-option selected" data-icon="💌">💌</div>
-        <div class="icon-option" data-icon="🌷">🌷</div>
-        <div class="icon-option" data-icon="🕯️">🕯️</div>
-        <div class="icon-option" data-icon="✨">✨</div>
-        <div class="icon-option" data-icon="🧸">🧸</div>
+    <button class="btn btn-accent" id="toggleBtn" onclick="document.getElementById('formCard').classList.toggle('hidden')">🎁 ضعي هدية ورسالة حول البيت</button>
+
+    <div id="formCard" class="card hidden" style="margin-top:12px;">
+      <h3 style="margin-top:0;">💌 اتركي رسالة للذكرى</h3>
+      <div class="icons" id="iconList">
+        <div class="ico active" data-v="🎁">🎁</div>
+        <div class="ico" data-v="🌷">🌷</div>
+        <div class="ico" data-v="🕯️">🕯️</div>
+        <div class="ico" data-v="💌">💌</div>
+        <div class="ico" data-v="🧸">🧸</div>
       </div>
-      <input type="text" id="sender-name" class="form-input" placeholder="اسمكِ أو لقبكِ" maxlength="25" required />
-      <input type="email" id="sender-email" class="form-input" placeholder="بريدكِ الإلكتروني" required />
-      <textarea id="message-content" rows="3" placeholder="اكتبي رسالتكِ التي ستُقرأ بعد سنة..."></textarea>
-      <button class="btn" onclick="sendMessage()">إرسال وقفل الرسالة 🔒</button>
+      <input type="text" id="sName" class="field" placeholder="اسمكِ أو لقبكِ" maxlength="25" />
+      <input type="email" id="sEmail" class="field" placeholder="بريدكِ الإلكتروني" />
+      <textarea id="sMsg" rows="3" placeholder="اكتبي رسالتكِ التي ستُفتح بعد سنة..."></textarea>
+      <button class="btn" id="sendBtn" onclick="sendMsg()">إرسال وقفل الرسالة 🔒</button>
     </div>
 
-    <div id="unlocked-messages-card" class="card hidden">
+    <div id="msgsCard" class="card hidden" style="margin-top:12px;">
       <h3>🎉 انفتحت الكبسولة! هذه رسائلكِ:</h3>
-      <div id="messages-list"></div>
+      <div id="msgsList"></div>
     </div>
 
-    <div class="card" style="background: #f0ece1;">
-      <p style="margin: 0 0 8px; font-weight: 500;">هل أعجبتكِ الفكرة؟</p>
-      <a href="?" class="btn btn-secondary" style="display: block; text-decoration: none;">✨ اصنعي رابطكِ الخاص مجاناً</a>
+    <div class="card" style="background:#f0ece1; margin-top:14px;">
+      <p style="margin:0 0 6px; font-size:14px;">هل أعجبتكِ الفكرة؟</p>
+      <a href="?" class="btn" style="display:block; text-decoration:none; background:#5c5346;">🏡 اصنعي بيتكِ الخاص مجاناً</a>
     </div>
   </div>
 </div>
 
 <script>
-  const projectRef = 'jrjaunebpnipjumiqfkc';
-  const SUPABASE_URL = 'https://' + projectRef + '.supabase.co';
-  const SUPABASE_ANON_KEY = 'sb_publishable_ceGsaUqC4z7rVFzYiNmmHA_o9oshPXu';
-  const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  const box = document.getElementById('box3d');
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(45, box.clientWidth / box.clientHeight, 0.1, 100);
+  camera.position.set(0, 3.2, 6.8);
+  const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('scene3d'), antialias: true, alpha: true });
+  renderer.setSize(box.clientWidth, box.clientHeight);
+  renderer.setPixelRatio(window.devicePixelRatio);
 
-  const urlParams = new URLSearchParams(window.location.search);
-  const houseId = urlParams.get('id');
-  const signInput = document.getElementById('house-sign-input');
-  let selectedIcon = '💌';
+  scene.add(new THREE.AmbientLight(0xfff9f0, 0.85));
+  const light = new THREE.DirectionalLight(0xfff2dc, 0.8);
+  light.position.set(5, 8, 6);
+  scene.add(light);
 
-  function isValidEmail(email) {
-    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-  }
+  const controls = new THREE.OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true; controls.enablePan = false;
+  controls.minDistance = 4.5; controls.maxDistance = 10;
+  controls.maxPolarAngle = Math.PI / 2.05;
+  controls.autoRotate = true; controls.autoRotateSpeed = 1.2;
 
-  document.querySelectorAll('.icon-option').forEach(el => {
-    el.addEventListener('click', () => {
-      document.querySelectorAll('.icon-option').forEach(i => i.classList.remove('selected'));
-      el.classList.add('selected');
-      selectedIcon = el.dataset.icon;
-    });
+  const house = new THREE.Group();
+  scene.add(house);
+
+  const ground = new THREE.Mesh(new THREE.CylinderGeometry(3.2, 3.2, 0.25, 36), new THREE.MeshStandardMaterial({ color: 0xa3b899 }));
+  ground.position.y = -0.12; house.add(ground);
+
+  const walls = new THREE.Mesh(new THREE.BoxGeometry(2.4, 1.8, 2.0), new THREE.MeshStandardMaterial({ color: 0xf7efe1 }));
+  walls.position.y = 0.9; house.add(walls);
+
+  const roof = new THREE.Mesh(new THREE.ConeGeometry(2.05, 1.25, 4), new THREE.MeshStandardMaterial({ color: 0xc97b63 }));
+  roof.position.y = 2.4; roof.rotation.y = Math.PI / 4; house.add(roof);
+
+  const chimney = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.8, 0.35), new THREE.MeshStandardMaterial({ color: 0x9e6350 }));
+  chimney.position.set(0.65, 2.5, -0.35); house.add(chimney);
+
+  const door = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.95, 0.08), new THREE.MeshStandardMaterial({ color: 0x8c6239 }));
+  door.position.set(0, 0.48, 1.01); house.add(door);
+
+  const winMat = new THREE.MeshStandardMaterial({ color: 0xffe699, emissive: 0xffcc4d, emissiveIntensity: 0.45 });
+  [[-0.7, 1.1, 1.01], [0.7, 1.1, 1.01]].forEach(p => { const w = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.45, 0.08), winMat); w.position.set(...p); house.add(w); });
+  [[1.21, 1.0, 0], [-1.21, 1.0, 0]].forEach(p => { const w = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.45, 0.45), winMat); w.position.set(...p); house.add(w); });
+
+  [[-1.8, 0.9], [1.8, -0.7]].forEach(([x, z]) => {
+    const t = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.1, 0.4), new THREE.MeshStandardMaterial({ color: 0x6e4f32 })); t.position.set(x, 0.2, z);
+    const l = new THREE.Mesh(new THREE.ConeGeometry(0.42, 0.95, 12), new THREE.MeshStandardMaterial({ color: 0x6c8a64 })); l.position.set(x, 0.75, z);
+    house.add(t, l);
   });
 
-  if (!houseId) {
-    document.getElementById('create-controls').classList.remove('hidden');
-  } else {
-    signInput.setAttribute('readonly', true);
-    document.getElementById('house-controls').classList.remove('hidden');
+  const gifts = new THREE.Group();
+  house.add(gifts);
+  function drawGifts(n) {
+    while (gifts.children.length) gifts.remove(gifts.children[0]);
+    const cols = [0xd4a387, 0xe07a5f, 0x81b29a, 0xf2cc8f, 0x9b89b3];
+    for (let i = 0; i < Math.min(n, 24); i++) {
+      const a = (i / Math.max(Math.min(n, 24), 6)) * Math.PI * 2, r = 1.65 + (i % 3) * 0.35;
+      const b = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.26, 0.26), new THREE.MeshStandardMaterial({ color: cols[i % cols.length] }));
+      b.position.set(Math.cos(a) * r, 0.13, Math.sin(a) * r); b.rotation.y = a; gifts.add(b);
+    }
+  }
+  (function loop() { requestAnimationFrame(loop); controls.update(); renderer.render(scene, camera); })();
+
+  const db = window.supabase.createClient('https://' + 'jrjaunebpnipjumiqfkc' + '.supabase.co', 'sb_publishable_ceGsaUqC4z7rVFzYiNmmHA_o9oshPXu');
+  const houseId = new URLSearchParams(location.search).get('id');
+  const nameIn = document.getElementById('houseName');
+  let icon = '🎁';
+  const okEmail = e => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
+
+  document.querySelectorAll('.ico').forEach(el => el.onclick = () => {
+    document.querySelectorAll('.ico').forEach(i => i.classList.remove('active'));
+    el.classList.add('active'); icon = el.dataset.v;
+  });
+
+  if (houseId) {
+    document.getElementById('createBox').classList.add('hidden');
+    document.getElementById('viewBox').classList.remove('hidden');
+    nameIn.readOnly = true;
     loadHouse(houseId);
   }
 
   async function createHouse() {
-    const rawName = signInput.value.trim();
-    const ownerEmail = document.getElementById('owner-email-input').value.trim();
+    const n = nameIn.value.trim(), em = document.getElementById('ownerEmail').value.trim();
+    if (!n) { nameIn.focus(); return alert('اكتبي اسم بيتكِ في اللوحة العلوية أولاً!'); }
+    if (!okEmail(em)) { document.getElementById('ownerEmail').focus(); return alert('الرجاء إدخال بريد إلكتروني صحيح!'); }
+    const btn = document.getElementById('createBtn'); btn.innerText = 'جاري الإنشاء...'; btn.disabled = true;
+    const { data, error } = await db.from('houses').insert([{ owner_name: n, owner_email: em }]).select().single();
+    if (error) { btn.innerText = 'اصنعي رابطي الخاص ✨'; btn.disabled = false; return alert('خطأ: ' + error.message); }
+    location.href = '?id=' + data.id;
+  }
 
-    if (!rawName) {
-      signInput.focus();
-      return alert('اضغطي داخل لوحة البيت واكتبي اسمكِ أولاً!');
-    }
-    if (!ownerEmail || !isValidEmail(ownerEmail)) {
-      document.getElementById('owner-email-input').focus();
-      return alert('الرجاء إدخال بريد إلكتروني صحيح!');
-    }
+  async function loadHouse(id) {
+    const { data: h, error } = await db.from('houses').select('*').eq('id', id).single();
+    if (error || !h) { alert('الرابط غير موجود!'); location.href = '?'; return; }
+    nameIn.value = h.owner_name;
+    document.title = h.owner_name + ' | رسائل إلى 2027';
+    document.getElementById('desc').innerText = 'اتركي هدية ورسالة ذكرى في "' + h.owner_name + '" لتُفتح بعد سنة كاملة.';
+    const { data: cnt } = await db.rpc('get_message_count', { target_house_id: id });
+    document.getElementById('countTxt').innerText = 'عدد الهدايا والرسائل حول البيت: ' + (cnt || 0);
+    drawGifts(cnt || 0);
 
-    const { data, error } = await supabaseClient
-      .from('houses')
-      .insert([{ owner_name: rawName, owner_email: ownerEmail }])
-      .select()
+    const end = new Date(h.unlock_at).getTime();
+    const tick = () => {
+      const diff = end - Date.now();
+      if (diff <= 0) {
+        clearInterval(iv);
+        ['timerGrid', 'toggleBtn', 'formCard'].forEach(x => document.getElementById(x).classList.add('hidden'));
+        document.getElementById('badge').innerText = '🔓 انتهت السنة! تم فتح الرسائل';
+        loadMsgs(id); return;
+      }
+      document.getElementById('d').innerText = Math.floor(diff / 86400000);
+      document.getElementById('h').innerText = Math.floor((diff % 86400000) / 3600000);
+      document.getElementById('m').innerText = Math.floor((diff % 3600000) / 60000);
+      document.getElementById('s').innerText = Math.floor((diff % 60000) / 1000);
+    };
+    tick(); const iv = setInterval(tick, 1000);
+  }
+
+  async function sendMsg() {
+    const sn = document.getElementById('sName').value.trim(), se = document.getElementById('sEmail').value.trim(), tx = document.getElementById('sMsg').value.trim();
+    if (!sn) return alert('اكتبي اسمكِ أولاً!');
+    if (!okEmail(se)) return alert('أدخلي بريداً إلكترونياً صحيحاً!');
+    if (!tx) return alert('اكتبي رسالتكِ أولاً!');
+    const btn = document.getElementById('sendBtn'); btn.innerText = 'جاري القفل...'; btn.disabled = true;
+    const { error } = await db.from('messages').insert([{ house_id: houseId, sender_name: sn, sender_email: se, icon, content: tx }]);
+    btn.innerText = 'إرسال وقفل الرسالة 🔒'; btn.disabled = false;
+    if (error) return alert('تعذر الإرسال: ' + error.message);
+    alert('تم وضع هديتكِ وقفل رسالتكِ لمدة سنة بنجاح! 🎁🔒');
+    ['sName', 'sEmail', 'sMsg'].forEach(x => document.getElementById(x).value = '');
+    document.getElementById('formCard').classList.add('hidden');
+    loadHouse(houseId);
+  }
+
+  async function loadMsgs(id) {
+    const { data } = await db.from('messages').select('*').eq('house_id', id).order('created_at', { ascending: true });
+    const list = document.getElementById('msgsList');
+    list.innerHTML = (!data || !data.length) ? 'لا توجد رسائل.' : data.map(m => `<div class="msg"><div class="msg-top"><span>${m.icon} ${m.sender_name}</span><small>${new Date(m.created_at).toLocaleDateString('ar-SA')}</small></div><div>${m.content}</div></div>`).join('');
+    document.getElementById('msgsCard').classList.remove('hidden');
+  }
+
+  function copyLink() { navigator.clipboard.writeText(location.href); alert('تم نسخ رابطكِ الخاص! شاركيه مع صديقاتكِ الآن 📋'); }
+</script>
+</body>
+</html>
