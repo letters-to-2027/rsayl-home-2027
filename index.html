@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>رسائل إلى 2027 | كبسولة البيت</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <script src="https://jsdelivr.net"></script>
+  <style>
+    :root {
+      --bg: #f6f3eb;
+      --card: #fffdf9;
+      --primary: #7c8b76;
+      --accent: #d4a387;
+      --text: #4a4238;
+      --border: #e2dacb;
+    }
+    * { box-sizing: border-box; font-family: 'Tajawal', sans-serif; }
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .container { width: 100%; max-width: 460px; text-align: center; }
+    .header-text h1 { margin: 5px 0; font-size: 26px; color: var(--text); }
+    .header-text p { margin: 0 0 15px; font-size: 14px; color: #6e6356; line-height: 1.6; }
+
+    .house-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 380px;
+      margin: 0 auto 20px;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 12px 28px rgba(74, 66, 56, 0.1);
+    }
+    .house-wrapper img { width: 100%; display: block; }
+
+    .house-sign-box {
+      position: absolute;
+      top: 13.5%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 36%;
+      height: 7%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .house-sign-input {
+      width: 100%;
+      height: 100%;
+      background: transparent;
+      border: 1.5px dashed rgba(92, 83, 70, 0.45);
+      border-radius: 50px;
+      text-align: center;
+      font-family: 'Amiri', serif;
+      font-size: clamp(13px, 3.8vw, 18px);
+      font-weight: 700;
+      color: #5c5346;
+      outline: none;
+      padding: 0 6px;
+      transition: 0.2s;
+    }
+    .house-sign-input::placeholder {
+      color: rgba(92, 83, 70, 0.65);
+      font-family: 'Tajawal', sans-serif;
+      font-size: clamp(10px, 2.8vw, 13px);
+      font-weight: 500;
+    }
+    .house-sign-input:focus {
+      background: rgba(255, 253, 249, 0.6);
+      border-style: solid;
+      border-color: var(--primary);
+    }
+    .house-sign-input[readonly] {
+      border: none;
+      background: transparent;
+      pointer-events: none;
+      font-size: clamp(15px, 4.3vw, 21px);
+    }
+
+    .decorations-layer {
+      position: absolute;
+      top: 28%; left: 12%; right: 12%; bottom: 8%;
+      display: flex; flex-wrap: wrap; align-content: flex-start;
+      justify-content: center; gap: 10px; pointer-events: none;
+    }
+    .deco-item { font-size: 26px; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.15)); animation: popIn 0.4s ease; }
+    @keyframes popIn { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 20px; margin-bottom: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+    }
+    .countdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 15px 0; }
+    .time-box { background: var(--bg); padding: 10px 5px; border-radius: 10px; border: 1px solid var(--border); }
+    .time-box span { display: block; font-size: 20px; font-weight: 700; color: var(--primary); }
+    .time-box small { font-size: 12px; color: #7a7063; }
+
+    .form-input, textarea {
+      width: 100%; padding: 12px; margin: 7px 0;
+      border: 1px solid var(--border); border-radius: 10px;
+      background: #fff; font-size: 15px; outline: none;
+    }
+    .form-input:focus, textarea:focus { border-color: var(--primary); }
+
+    .btn {
+      width: 100%; padding: 14px; border: none; border-radius: 12px;
+      background: var(--primary); color: #fff; font-size: 16px;
+      font-weight: 700; cursor: pointer; margin-top: 8px; transition: 0.2s;
+    }
+    .btn:hover { opacity: 0.92; }
+    .btn-secondary { background: var(--accent); margin-top: 10px; }
+    .btn-outline { background: transparent; border: 1.5px solid var(--primary); color: var(--primary); }
+
+    .icon-picker { display: flex; justify-content: center; gap: 10px; margin: 10px 0; }
+    .icon-option {
+      font-size: 24px; padding: 8px 12px; border: 2px solid var(--border);
+      border-radius: 12px; cursor: pointer; background: #fff; transition: 0.2s;
+    }
+    .icon-option.selected { border-color: var(--primary); background: #eef2ec; transform: scale(1.08); }
+
+    .msg-card {
+      background: #fff; border-right: 4px solid var(--accent); padding: 14px;
+      border-radius: 10px; text-align: right; margin-bottom: 12px; border: 1px solid var(--border);
+    }
+    .msg-header { display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 6px; color: var(--primary); }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header-text" id="top-header">
+    <h1>رسائل إلى 2027 💌</h1>
+    <p id="header-desc">اكتبي اسمكِ داخل لوحة البيت بالأسفل وسجلي بريدكِ الإلكتروني، لتستقبلي رسائل صديقاتكِ وتُفتح بعد سنة كاملة.</p>
+  </div>
+
+  <div class="house-wrapper">
+    <img src="IMG_0848.jpeg" alt="البيت" />
+    <div class="house-sign-box">
+      <input type="text" id="house-sign-input" class="house-sign-input" placeholder="اكتبي اسمكِ هنا..." maxlength="18" />
+    </div>
+    <div class="decorations-layer" id="decorations-layer"></div>
+  </div>
+
+  <div id="create-controls" class="card hidden">
+    <p style="margin: 0 0 8px; font-size: 14px; font-weight: 500;">سجّلي بريدكِ الإلكتروني لحفظ رابط بيتكِ:</p>
+    <input type="email" id="owner-email-input" class="form-input" placeholder="البريد الإلكتروني (example@email.com)" required />
+    <button class="btn" onclick="createHouse()">اصنعي رابطي الخاص ✨</button>
+  </div>
+
+  <div id="house-controls" class="hidden">
+    <div class="card">
+      <div id="status-badge" style="font-weight: 700; color: var(--primary);">🔒 الرسائل مغلقة لمدة سنة</div>
+      <div class="countdown" id="countdown-box">
+        <div class="time-box"><span id="days">0</span><small>يوم</small></div>
+        <div class="time-box"><span id="hours">0</span><small>ساعة</small></div>
+        <div class="time-box"><span id="minutes">0</span><small>دقيقة</small></div>
+        <div class="time-box"><span id="seconds">0</span><small>ثانية</small></div>
+      </div>
+      <p id="msg-counter-text" style="margin: 5px 0 10px; font-size: 14px;">عدد الرسائل المحفوظة: 0</p>
+      <button class="btn btn-outline" onclick="copyShareLink()">🔗 انسخي رابط البيت لمشاركته</button>
+    </div>
+
+    <div id="send-form-card" class="card">
+      <h3>💌 اتركي رسالة للذكرى</h3>
+      <p style="font-size: 13px; color: #7a7063;">سجّلي اسمكِ وبريدكِ الإلكتروني واختاري رمزاً، ولن تُفتح رسالتكِ إلا بعد سنة!</p>
+      <div class="icon-picker" id="icon-picker">
+        <div class="icon-option selected" data-icon="💌">💌</div>
+        <div class="icon-option" data-icon="🌷">🌷</div>
+        <div class="icon-option" data-icon="🕯️">🕯️</div>
+        <div class="icon-option" data-icon="✨">✨</div>
+        <div class="icon-option" data-icon="🧸">🧸</div>
+      </div>
+      <input type="text" id="sender-name" class="form-input" placeholder="اسمكِ أو لقبكِ" maxlength="25" required />
+      <input type="email" id="sender-email" class="form-input" placeholder="بريدكِ الإلكتروني" required />
+      <textarea id="message-content" rows="3" placeholder="اكتبي رسالتكِ التي ستُقرأ بعد سنة..."></textarea>
+      <button class="btn" onclick="sendMessage()">إرسال وقفل الرسالة 🔒</button>
+    </div>
+
+    <div id="unlocked-messages-card" class="card hidden">
+      <h3>🎉 انفتحت الكبسولة! هذه رسائلكِ:</h3>
+      <div id="messages-list"></div>
+    </div>
+
+    <div class="card" style="background: #f0ece1;">
+      <p style="margin: 0 0 8px; font-weight: 500;">هل أعجبتكِ الفكرة؟</p>
+      <a href="?" class="btn btn-secondary" style="display: block; text-decoration: none;">✨ اصنعي رابطكِ الخاص مجاناً</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  const SUPABASE_URL = 'https://supabase.co';
+  const SUPABASE_ANON_KEY = 'sb_publishable_ceGsaUqC4z7rVFzYiNmmHA_o9oshPXu';
+  const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+  const urlParams = new URLSearchParams(window.location.search);
+  const houseId = urlParams.get('id');
+  const signInput = document.getElementById('house-sign-input');
+  let selectedIcon = '💌';
+
+  function isValidEmail(email) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  }
+
+  document.querySelectorAll('.icon-option').forEach(el => {
+    el.addEventListener('click', () => {
+      document.querySelectorAll('.icon-option').forEach(i => i.classList.remove('selected'));
+      el.classList.add('selected');
+      selectedIcon = el.dataset.icon;
+    });
+  });
+
+  if (!houseId) {
+    document.getElementById('create-controls').classList.remove('hidden');
+  } else {
+    signInput.setAttribute('readonly', true);
+    document.getElementById('house-controls').classList.remove('hidden');
+    loadHouse(houseId);
+  }
+
+  async function createHouse() {
+    const rawName = signInput.value.trim();
+    const ownerEmail = document.getElementById('owner-email-input').value.trim();
+
+    if (!rawName) {
+      signInput.focus();
+      return alert('اضغطي داخل لوحة البيت واكتبي اسمكِ أولاً!');
+    }
+    if (!ownerEmail || !isValidEmail(ownerEmail)) {
+      document.getElementById('owner-email-input').focus();
+      return alert('الرجاء إدخال بريد إلكتروني صحيح!');
+    }
+
+    const { data, error } = await supabaseClient
+      .from('houses')
+      .insert([{ owner_name: rawName, owner_email: ownerEmail }])
+      .select()
+      .single();
+
+    if (error) {
+      alert('حدث خطأ أثناء الإنشاء: ' + error.message);
+      console.error(error);
+      return;
+    }
